@@ -1,0 +1,3269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPENZA — Better Production for the Community | Recruitment Portal</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & Plus Jakarta Sans Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            spenza: {
+              dark: '#153D32',
+              darkHover: '#0F2D24',
+              emerald: '#26966B',
+              emeraldHover: '#1E7A56',
+              mint: '#E6F4EE',
+              bg: '#F3F6F4',
+              text: '#252D29',
+              muted: '#5A6660',
+              border: '#DCE5E0'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(21, 61, 50, 0.06), 0 1px 4px -1px rgba(21, 61, 50, 0.04)',
+            card: '0 8px 30px -6px rgba(21, 61, 50, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F3F6F4;
+      color: #252D29;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .tab-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .tab-scroll::-webkit-scrollbar-thumb {
+      background: #c5d4cd;
+      border-radius: 9999px;
+    }
+    pre.code-block {
+      background: #0F231D;
+      color: #E6F4EE;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-spenza-bg text-spenza-text antialiased">
+
+  <!-- Toast / Status Banner Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Public Navigation Bar -->
+  <header id="public-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-spenza-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- SPENZA Brand Logo -->
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-spenza-dark flex items-center justify-center shadow-sm group-hover:bg-spenza-emerald transition-colors">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L4 6.5v11L12 22l8-4.5v-11L12 2z" />
+              <path d="M12 22V12" />
+              <path d="M20 6.5L12 12 4 6.5" />
+              <circle cx="12" cy="7.5" r="1.5" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-spenza-dark">SPENZA</span>
+              <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-spenza-mint text-spenza-dark">3,500+ Drive</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-spenza-muted font-medium leading-tight">Better Production for the Community.</p>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5" aria-label="Primary Navigation">
+          <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-medium text-spenza-text hover:text-spenza-dark hover:bg-spenza-mint/60 transition">Home</button>
+          <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-medium text-spenza-text hover:text-spenza-dark hover:bg-spenza-mint/60 transition">About SPENZA</button>
+          <button type="button" data-nav="jobs" onclick="navigateTo('jobs')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-medium text-spenza-text hover:text-spenza-dark hover:bg-spenza-mint/60 transition">Available Jobs</button>
+          <button type="button" data-nav="apply" onclick="navigateTo('apply')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-medium text-spenza-text hover:text-spenza-dark hover:bg-spenza-mint/60 transition">Job Application</button>
+          <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-medium text-spenza-text hover:text-spenza-dark hover:bg-spenza-mint/60 transition">Contact Us</button>
+          <button type="button" data-nav="status" onclick="navigateTo('status')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-medium text-spenza-text hover:text-spenza-dark hover:bg-spenza-mint/60 transition">Application Status</button>
+          <button type="button" data-nav="backend" onclick="navigateTo('backend')" class="nav-btn px-2.5 py-2 rounded-lg text-sm font-medium text-spenza-emerald hover:text-spenza-dark hover:bg-spenza-mint/60 transition">Backend &amp; DB</button>
+        </nav>
+
+        <!-- Admin Entry & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2">
+          <button type="button" data-nav="admin" onclick="openAdminPortal()" class="nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-spenza-dark text-white hover:bg-spenza-emerald transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>Admin Login</span>
+          </button>
+
+          <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-spenza-border text-spenza-dark hover:bg-spenza-mint/50 focus:outline-none" aria-label="Toggle Menu" aria-expanded="false">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-spenza-border bg-white px-4 py-3 space-y-1 shadow-lg">
+      <button type="button" data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-spenza-mint/60">Home</button>
+      <button type="button" data-nav="about" onclick="navigateTo('about'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-spenza-mint/60">About SPENZA</button>
+      <button type="button" data-nav="jobs" onclick="navigateTo('jobs'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-spenza-mint/60">Available Jobs</button>
+      <button type="button" data-nav="apply" onclick="navigateTo('apply'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-spenza-mint/60">Job Application</button>
+      <button type="button" data-nav="contact" onclick="navigateTo('contact'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-spenza-mint/60">Contact Us</button>
+      <button type="button" data-nav="status" onclick="navigateTo('status'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-spenza-mint/60">Application Status</button>
+      <button type="button" data-nav="backend" onclick="navigateTo('backend'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-spenza-emerald hover:bg-spenza-mint/60">Backend &amp; DB</button>
+      <button type="button" data-nav="admin" onclick="openAdminPortal(); toggleMobileMenu(false)" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-spenza-dark bg-spenza-mint/70 hover:bg-spenza-mint">Admin Login</button>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Application Container -->
+  <main id="app-root" class="flex-1 w-full"></main>
+
+  <!-- Footer -->
+  <footer class="bg-spenza-dark text-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/15">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-9 h-9 rounded-lg bg-spenza-emerald flex items-center justify-center font-display font-bold text-white">S</div>
+            <span class="font-display font-extrabold text-xl tracking-tight">SPENZA</span>
+          </div>
+          <p class="text-spenza-mint font-medium text-sm mb-2">"Better Production for the Community."</p>
+          <p class="text-white/75 text-sm leading-relaxed">
+            Recruiting over <strong class="text-white">3,500+ employees</strong> directly for SPENZA operations across Kenya to build sustainable, high-standard production.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-spenza-mint mb-3">Quick Links</h3>
+          <ul class="space-y-2 text-sm text-white/80">
+            <li><button type="button" onclick="navigateTo('home')" class="hover:text-white transition">Home</button></li>
+            <li><button type="button" onclick="navigateTo('about')" class="hover:text-white transition">About SPENZA</button></li>
+            <li><button type="button" onclick="navigateTo('jobs')" class="hover:text-white transition">Available Jobs</button></li>
+            <li><button type="button" onclick="navigateTo('apply')" class="hover:text-white transition">Job Application</button></li>
+            <li><button type="button" onclick="navigateTo('status')" class="hover:text-white transition">Track Application Status</button></li>
+            <li><button type="button" onclick="navigateTo('backend')" class="hover:text-white transition">Node/Express/MySQL Blueprint</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-spenza-mint mb-3">Contact &amp; Support</h3>
+          <ul class="space-y-2 text-sm text-white/80">
+            <li id="footer-address">SPENZA Industrial &amp; Corporate Hub, Nairobi &amp; Central Region, Kenya</li>
+            <li id="footer-email">recruitment@spenza.co.ke</li>
+            <li id="footer-phone">+254 700 123 456</li>
+            <li>Currency: Kenyan Shillings (KES / KSh)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-spenza-mint mb-3">Applicant Notice</h3>
+          <p class="text-xs text-white/75 leading-relaxed mb-3">
+            Standard applications to SPENZA are <strong class="text-white">FREE</strong>. Optional Priority Application Processing (KSh 150) is currently disabled pending regulatory/legal approval and never guarantees employment.
+          </p>
+          <button type="button" onclick="openAdminPortal()" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+            <span>Administration Portal</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65">
+        <p>&copy; <span id="footer-year">2026</span> SPENZA. All rights reserved. Better Production for the Community.</p>
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="navigateTo('contact')" class="hover:text-white">Contact Us</button>
+          <button type="button" onclick="navigateTo('status')" class="hover:text-white">Application Status</button>
+          <button type="button" onclick="resetDemoData()" class="hover:text-spenza-mint underline">Reset Sample Data</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div id="applicant-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div id="applicant-modal-content" class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-spenza-border my-8 max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <div id="job-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div id="job-modal-content" class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-spenza-border my-8 max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <div id="job-details-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div id="job-details-modal-content" class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-spenza-border my-8 max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <div id="forgot-password-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div id="forgot-password-modal-content" class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-spenza-border my-8"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       SPENZA RECRUITMENT MANAGEMENT SYSTEM - UNIFIED STATE, API & UI ENGINE
+       ========================================================================= */
+
+    const STORAGE_KEY = 'spenza_rms_state_v1';
+
+    const APPLICATION_STATUSES = [
+      'Application Received',
+      'Under Review',
+      'Shortlisted',
+      'Interview Scheduled',
+      'Successful',
+      'Unsuccessful'
+    ];
+
+    const DEFAULT_STATE = {
+      currentRoute: 'home',
+      preselectedJobId: null,
+      adminAuthenticated: false,
+      adminUser: {
+        name: 'Grace Wanjiku',
+        email: 'admin@spenza.co.ke',
+        role: 'Head of Talent & Recruitment'
+      },
+      adminTab: 'overview',
+      backendTab: 'schema',
+      settings: {
+        companyName: 'SPENZA',
+        tagline: 'Better Production for the Community.',
+        recruitmentTarget: 3500,
+        currency: 'KES',
+        priorityFeeAmount: 150,
+        priorityFeeEnabled: false,
+        apiModeEnabled: false,
+        apiBaseUrl: '/api',
+        contactEmail: 'recruitment@spenza.co.ke',
+        contactPhone: '+254 700 123 456',
+        officeAddress: 'SPENZA Corporate & Production Centre, Industrial Area & Central Kenya',
+        privacyNotice: 'SPENZA collects and processes applicant personal data, academic records, and employment history strictly for internal recruitment, vetting, and workforce onboarding in accordance with applicable Kenyan data protection principles.'
+      },
+      departments: [
+        { id: 'dept-prod', name: 'Production & Operations', description: 'Core manufacturing lines, quality assurance, shift supervision, and plant output optimization.' },
+        { id: 'dept-eng', name: 'Engineering & Maintenance', description: 'Preventive maintenance, electrical/mechanical systems, industrial utilities, and equipment reliability.' },
+        { id: 'dept-qa', name: 'Quality Control & Safety (HSE)', description: 'Raw material inspection, batch testing, food/product safety standards, and workplace health & safety.' },
+        { id: 'dept-log', name: 'Supply Chain & Logistics', description: 'Inventory management, warehousing, dispatch coordination, and fleet/distribution operations.' },
+        { id: 'dept-hr', name: 'Human Resources & Administration', description: 'Talent onboarding, employee welfare, payroll coordination, and facility administration.' },
+        { id: 'dept-fin', name: 'Finance & Procurement', description: 'Budgeting, vendor sourcing, cost control, and financial reporting.' }
+      ],
+      jobs: [
+        {
+          id: 'job-101',
+          title: 'Production Line Supervisor',
+          departmentId: 'dept-prod',
+          location: 'Nairobi Industrial Area',
+          employmentType: 'Full-Time',
+          salary: 'KSh 55,000 - KSh 75,000 / month',
+          deadline: '2026-12-28',
+          status: 'Published',
+          description: 'Lead daily production shifts to achieve safe, high-efficiency output aligned with SPENZA quality benchmarks and community standards.',
+          responsibilities: 'Supervise 25-40 line operators per shift; monitor daily KPIs and downtime; enforce SOPs and hygiene/safety rules; coordinate shift handovers.',
+          qualifications: 'Diploma or Bachelor’s degree in Production Engineering, Manufacturing, or related technical field.',
+          experience: '3+ years supervising production or manufacturing lines.'
+        },
+        {
+          id: 'job-102',
+          title: 'Mechanical & Maintenance Technician',
+          departmentId: 'dept-eng',
+          location: 'Baricho / Kirinyaga Hub',
+          employmentType: 'Full-Time',
+          salary: 'KSh 45,000 - KSh 62,000 / month',
+          deadline: '2026-12-22',
+          status: 'Published',
+          description: 'Maintain, troubleshoot, and repair industrial processing machinery, conveyors, pumps, and utility systems to minimize unplanned stops.',
+          responsibilities: 'Execute preventive maintenance schedules; diagnose mechanical faults rapidly; maintain spare parts logs; support equipment installation.',
+          qualifications: 'Craft Certificate or Diploma in Mechanical Engineering (Plant Option).',
+          experience: '2+ years hands-on industrial maintenance experience.'
+        },
+        {
+          id: 'job-103',
+          title: 'Quality Assurance & Lab Analyst',
+          departmentId: 'dept-qa',
+          location: 'Nairobi Industrial Area',
+          employmentType: 'Full-Time',
+          salary: 'KSh 48,000 - KSh 65,000 / month',
+          deadline: '2026-12-30',
+          status: 'Published',
+          description: 'Ensure every batch produced by SPENZA meets strict safety, consistency, and regulatory compliance standards.',
+          responsibilities: 'Conduct incoming raw material and in-process checks; document lab results; flag non-conformances; assist in internal audits.',
+          qualifications: 'Diploma or BSc in Analytical Chemistry, Food Science, Microbiology, or Quality Management.',
+          experience: '2+ years in quality control or industrial testing.'
+        },
+        {
+          id: 'job-104',
+          title: 'Warehouse & Inventory Coordinator',
+          departmentId: 'dept-log',
+          location: 'Thika / Kiambu Corridor',
+          employmentType: 'Contract',
+          salary: 'KSh 38,000 - KSh 48,000 / month',
+          deadline: '2026-12-18',
+          status: 'Published',
+          description: 'Manage stock accuracy, FIFO/FEFO dispatch readiness, and safe storage of raw materials and finished SPENZA goods.',
+          responsibilities: 'Reconcile physical stock with inventory records; coordinate loading/offloading; maintain clean and safe warehouse zones.',
+          qualifications: 'Diploma in Supply Chain Management, Logistics, or Business Administration.',
+          experience: '1-3 years in warehouse or stock control operations.'
+        },
+        {
+          id: 'job-105',
+          title: 'Machine Operator Trainee (Batch Recruitment)',
+          departmentId: 'dept-prod',
+          location: 'Nakuru Regional Plant',
+          employmentType: 'Full-Time',
+          salary: 'KSh 28,000 - KSh 35,000 / month',
+          deadline: '2027-01-15',
+          status: 'Published',
+          description: 'Entry-level operational role supporting SPENZA’s 3,500+ employee expansion with structured on-the-job training and career progression.',
+          responsibilities: 'Operate assigned station equipment safely; perform basic line cleaning and checks; report abnormalities promptly.',
+          qualifications: 'KCSE Certificate (minimum C-) with technical/TVET exposure an added advantage.',
+          experience: '0-1 years; fresh technical graduates encouraged to apply.'
+        },
+        {
+          id: 'job-106',
+          title: 'Recruitment & Onboarding Officer',
+          departmentId: 'dept-hr',
+          location: 'Nairobi Industrial Area',
+          employmentType: 'Full-Time',
+          salary: 'KSh 60,000 - KSh 80,000 / month',
+          deadline: '2026-12-15',
+          status: 'Closed',
+          description: 'Coordinate high-volume candidate screening, interview scheduling, documentation verification, and new-hire onboarding.',
+          responsibilities: 'Screen applications; manage interview panels; coordinate medical/background checks; prepare onboarding orientation packs.',
+          qualifications: 'Degree or Higher Diploma in Human Resource Management.',
+          experience: '3+ years in high-volume or industrial recruitment.'
+        }
+      ],
+      applications: [
+        {
+          id: 'app-1',
+          referenceNumber: 'SPZ-2026-482101',
+          jobId: 'job-101',
+          fullName: 'Daniel Kiprop Rotich',
+          email: 'daniel.rotich@example.co.ke',
+          phone: '+254 712 345 678',
+          location: 'Nairobi',
+          dob: '1994-05-14',
+          educationLevel: 'Diploma',
+          institution: 'Kenya Technical Trainers College (KTTC)',
+          course: 'Diploma in Production Engineering',
+          experience: '4 years as Shift Line Lead in FMCG manufacturing',
+          skills: 'Lean Manufacturing, Shift Scheduling, 5S, Root Cause Analysis',
+          qualifications: 'Lean Six Sigma Yellow Belt, First Aid Certified',
+          documents: ['Daniel_Rotich_CV.pdf', 'KTTC_Diploma_Certificate.pdf'],
+          applicationType: 'Standard Application',
+          paymentStatus: 'Not Required (Free)',
+          paymentAmount: 0,
+          paymentReference: 'FREE-STD-482101',
+          applicationStatus: 'Interview Scheduled',
+          submittedAt: '2026-11-18 09:24',
+          interviewSchedule: '2026-12-08 10:00 EAT — Nairobi Plant Room B',
+          notes: 'Panel interview scheduled.'
+        },
+        {
+          id: 'app-2',
+          referenceNumber: 'SPZ-2026-510902',
+          jobId: 'job-102',
+          fullName: 'Faith Njeri Kamau',
+          email: 'faith.kamau@example.co.ke',
+          phone: '+254 723 987 654',
+          location: 'Baricho, Kirinyaga',
+          dob: '1996-09-22',
+          educationLevel: 'Diploma',
+          institution: 'Nyeri National Polytechnic',
+          course: 'Diploma in Mechanical Engineering (Plant)',
+          experience: '3 years maintaining packaging and milling equipment',
+          skills: 'Preventive Maintenance, Hydraulics, Welding, Diagnostics',
+          qualifications: 'NITA Trade Test Grade I',
+          documents: ['Faith_Kamau_CV.pdf', 'Nyeri_Poly_Transcript.pdf'],
+          applicationType: 'Standard Application',
+          paymentStatus: 'Not Required (Free)',
+          paymentAmount: 0,
+          paymentReference: 'FREE-STD-510902',
+          applicationStatus: 'Successful',
+          submittedAt: '2026-11-12 14:10',
+          interviewSchedule: 'Completed',
+          notes: 'Recommended for Baricho / Kirinyaga Hub.'
+        },
+        {
+          id: 'app-3',
+          referenceNumber: 'SPZ-2026-539003',
+          jobId: 'job-103',
+          fullName: 'Brian Ochieng Otieno',
+          email: 'brian.otieno@example.co.ke',
+          phone: '+254 734 556 789',
+          location: 'Nairobi',
+          dob: '1997-02-11',
+          educationLevel: 'Bachelor’s Degree',
+          institution: 'Jomo Kenyatta University of Agriculture and Technology (JKUAT)',
+          course: 'BSc Industrial Chemistry',
+          experience: '2 years quality lab analyst in food & beverage plant',
+          skills: 'Titration, Moisture & Quality Testing, ISO 22000 Documentation',
+          qualifications: 'BSc Degree Certificate',
+          documents: ['Brian_Otieno_CV.pdf', 'JKUAT_Degree.pdf', 'Reference_Letter.pdf'],
+          applicationType: 'Standard Application',
+          paymentStatus: 'Not Required (Free)',
+          paymentAmount: 0,
+          paymentReference: 'FREE-STD-539003',
+          applicationStatus: 'Shortlisted',
+          submittedAt: '2026-11-24 11:45',
+          interviewSchedule: '',
+          notes: 'Strong technical alignment with QA lab standards.'
+        },
+        {
+          id: 'app-4',
+          referenceNumber: 'SPZ-2026-574204',
+          jobId: 'job-105',
+          fullName: 'Amina Hassan Mohamed',
+          email: 'amina.mohamed@example.co.ke',
+          phone: '+254 745 112 233',
+          location: 'Nakuru',
+          dob: '2001-07-03',
+          educationLevel: 'Certificate / TVET',
+          institution: 'Rift Valley Institute of Science and Technology',
+          course: 'Certificate in Industrial Operations',
+          experience: '6 months industrial attachment in production line',
+          skills: 'Line Feeding, Safety Compliance, Teamwork',
+          qualifications: 'KCSE Certificate, TVET Proficiency Certificate',
+          documents: ['Amina_Mohamed_CV.pdf'],
+          applicationType: 'Standard Application',
+          paymentStatus: 'Not Required (Free)',
+          paymentAmount: 0,
+          paymentReference: 'FREE-STD-574204',
+          applicationStatus: 'Application Received',
+          submittedAt: '2026-11-30 16:05',
+          interviewSchedule: '',
+          notes: 'Newly submitted batch application.'
+        },
+        {
+          id: 'app-5',
+          referenceNumber: 'SPZ-2026-491505',
+          jobId: 'job-104',
+          fullName: 'Peter Mwangi Njoroge',
+          email: 'peter.njoroge@example.co.ke',
+          phone: '+254 756 889 900',
+          location: 'Thika',
+          dob: '1993-12-19',
+          educationLevel: 'Diploma',
+          institution: 'Mount Kenya University',
+          course: 'Diploma in Purchasing & Supplies Management',
+          experience: '2 years storekeeping',
+          skills: 'Stock Counting, Dispatch Notes',
+          qualifications: 'KISM Student Member',
+          documents: ['Peter_Njoroge_CV.pdf'],
+          applicationType: 'Standard Application',
+          paymentStatus: 'Not Required (Free)',
+          paymentAmount: 0,
+          paymentReference: 'FREE-STD-491505',
+          applicationStatus: 'Under Review',
+          submittedAt: '2026-11-21 08:50',
+          interviewSchedule: '',
+          notes: 'Verifying prior warehouse experience.'
+        }
+      ],
+      employees: [
+        {
+          id: 'emp-1',
+          employeeCode: 'SPZ-EMP-001',
+          fullName: 'Faith Njeri Kamau',
+          email: 'faith.kamau@example.co.ke',
+          phone: '+254 723 987 654',
+          roleTitle: 'Mechanical & Maintenance Technician',
+          departmentId: 'dept-eng',
+          location: 'Baricho / Kirinyaga Hub',
+          employmentDate: '2026-12-01',
+          employmentStatus: 'Active'
+        },
+        {
+          id: 'emp-2',
+          employeeCode: 'SPZ-EMP-002',
+          fullName: 'Samuel Kipkemboi Langat',
+          email: 'samuel.langat@example.co.ke',
+          phone: '+254 711 402 918',
+          roleTitle: 'Production Line Supervisor',
+          departmentId: 'dept-prod',
+          location: 'Nairobi Industrial Area',
+          employmentDate: '2026-10-15',
+          employmentStatus: 'Active'
+        }
+      ],
+      notifications: [
+        {
+          id: 'notif-1',
+          type: 'in-app',
+          title: 'New Application Submitted (SPZ-2026-574204)',
+          message: 'Amina Hassan Mohamed applied for Machine Operator Trainee (Batch Recruitment).',
+          applicationRef: 'SPZ-2026-574204',
+          isRead: false,
+          createdAt: '2026-11-30 16:05'
+        },
+        {
+          id: 'notif-2',
+          type: 'email',
+          title: 'Status Update Email Dispatched',
+          message: 'Email sent to daniel.rotich@example.co.ke: Application SPZ-2026-482101 status updated to "Interview Scheduled".',
+          applicationRef: 'SPZ-2026-482101',
+          isRead: true,
+          createdAt: '2026-11-27 10:15'
+        },
+        {
+          id: 'notif-3',
+          type: 'in-app',
+          title: 'Candidate Shortlisted (SPZ-2026-539003)',
+          message: 'Brian Ochieng Otieno was shortlisted for Quality Assurance & Lab Analyst.',
+          applicationRef: 'SPZ-2026-539003',
+          isRead: false,
+          createdAt: '2026-11-26 15:30'
+        }
+      ],
+      contactMessages: [
+        {
+          id: 'msg-1',
+          name: 'Josephine Muthoni',
+          email: 'j.muthoni@example.co.ke',
+          subject: 'Inquiry on 3,500+ Recruitment Phases',
+          message: 'Hello SPENZA team, will there be additional machine operator intakes in January 2027?',
+          createdAt: '2026-11-28 11:20'
+        }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_STATE));
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+        };
+      } catch (err) {
+        console.error('Failed to load state from localStorage:', err);
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Failed to save state to localStorage:', err);
+      }
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      showToast('Sample SPENZA recruitment data has been restored.', 'success');
+      render();
+    }
+
+    /* =========================================================================
+       UNIFIED API / STATE SERVICE LAYER (LOCAL PERSISTENCE + OPTIONAL LIVE API)
+       ========================================================================= */
+
+    const SpenzaApiService = {
+      maxFileSizeBytes: 5 * 1024 * 1024,
+      allowedExtensions: ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png'],
+
+      async request(path, options = {}) {
+        if (!state.settings.apiModeEnabled) {
+          return { localMode: true };
+        }
+        const base = (state.settings.apiBaseUrl || '/api').replace(/\/+$/, '');
+        try {
+          const res = await fetch(`${base}${path}`, {
+            headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+            ...options
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch (_err) {
+          return { offlineFallback: true };
+        }
+      },
+
+      validateFileList(fileList, required = false) {
+        const files = Array.from(fileList || []);
+        if (required && files.length === 0) {
+          return { valid: false, error: 'Please attach your Curriculum Vitae (CV) before submitting.', files: [] };
+        }
+        const meta = [];
+        for (const f of files) {
+          const ext = (f.name.split('.').pop() || '').toLowerCase();
+          if (!this.allowedExtensions.includes(ext)) {
+            return {
+              valid: false,
+              error: `Unsupported file type "${f.name}". Allowed: PDF, DOC, DOCX, JPG, PNG.`,
+              files: []
+            };
+          }
+          if (f.size > this.maxFileSizeBytes) {
+            return {
+              valid: false,
+              error: `File "${f.name}" exceeds the 5 MB limit (${(f.size / (1024 * 1024)).toFixed(2)} MB).`,
+              files: []
+            };
+          }
+          meta.push({
+            name: f.name,
+            sizeKb: Math.max(1, Math.round(f.size / 1024)),
+            type: f.type || ext.toUpperCase()
+          });
+        }
+        return { valid: true, error: null, files: meta };
+      },
+
+      validateApplicationPayload(payload) {
+        const errors = [];
+        if (!payload.fullName || payload.fullName.trim().length < 2) {
+          errors.push('Full name must be at least 2 characters.');
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email || '')) {
+          errors.push('Please enter a valid email address.');
+        }
+        const digitsOnly = String(payload.phone || '').replace(/[^\d+]/g, '');
+        if (digitsOnly.length < 9) {
+          errors.push('Please enter a valid telephone number.');
+        }
+        if (!payload.location || payload.location.trim().length < 2) {
+          errors.push('Location / town / county is required.');
+        }
+        if (!payload.educationLevel || !payload.institution || !payload.course) {
+          errors.push('Please complete all required education fields.');
+        }
+        if (!payload.experience || payload.experience.trim().length < 10) {
+          errors.push('Previous work experience summary must be at least 10 characters.');
+        }
+        if (!payload.skills || !payload.qualifications) {
+          errors.push('Skills and relevant qualifications are required.');
+        }
+        if (!payload.jobId) {
+          errors.push('Please select a position applied for.');
+        }
+        return errors;
+      },
+
+      async submitApplication(payload) {
+        await this.request('/applications', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const randomCode = Math.floor(100000 + Math.random() * 900000);
+        const refNum = `SPZ-2026-${randomCode}`;
+        const timestamp = nowStamp();
+        const isPriority = payload.option === 'priority' && state.settings.priorityFeeEnabled;
+
+        const record = {
+          id: 'app-' + Date.now(),
+          referenceNumber: refNum,
+          jobId: payload.jobId,
+          fullName: payload.fullName.trim(),
+          email: payload.email.trim(),
+          phone: payload.phone.trim(),
+          location: payload.location.trim(),
+          dob: (payload.dob || '').trim(),
+          educationLevel: payload.educationLevel,
+          institution: payload.institution.trim(),
+          course: payload.course.trim(),
+          experience: payload.experience.trim(),
+          skills: payload.skills.trim(),
+          qualifications: payload.qualifications.trim(),
+          documents: payload.documents,
+          applicationType: isPriority ? 'Priority Application Processing' : 'Standard Application',
+          paymentStatus: isPriority ? 'Pending Gateway Approval' : 'Not Required (Free)',
+          paymentAmount: isPriority ? Number(state.settings.priorityFeeAmount || 150) : 0,
+          paymentReference: isPriority ? `PRIO-${randomCode}` : `FREE-STD-${randomCode}`,
+          applicationStatus: 'Application Received',
+          submittedAt: timestamp,
+          interviewSchedule: '',
+          notes: 'Submitted online via SPENZA recruitment portal.'
+        };
+
+        state.applications.unshift(record);
+        state.notifications.unshift({
+          id: 'notif-' + Date.now(),
+          type: 'in-app',
+          title: `New Application Submitted (${refNum})`,
+          message: `${record.fullName} applied for ${getJobTitle(record.jobId)} on ${timestamp}.`,
+          applicationRef: refNum,
+          isRead: false,
+          createdAt: timestamp
+        });
+        saveState();
+        return record;
+      },
+
+      async updateApplication(appId, updates) {
+        await this.request(`/admin/applications/${appId}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify(updates)
+        });
+        const app = state.applications.find((a) => a.id === appId);
+        if (!app) return null;
+        Object.assign(app, updates);
+        saveState();
+        return app;
+      }
+    };
+
+    /* =========================================================================
+       TOAST, ESCAPE & FORMATTING HELPERS
+       ========================================================================= */
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-spenza-dark text-white border-spenza-emerald',
+        error: 'bg-red-700 text-white border-red-900',
+        info: 'bg-white text-spenza-text border-spenza-border'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto border-l-4 rounded-xl px-4 py-3 shadow-lg text-sm font-medium flex items-start justify-between gap-3 transition-all ${colors[type] || colors.info}`;
+      el.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button type="button" onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100 font-bold leading-none">&times;</button>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        if (el.parentElement) el.remove();
+      }, 4200);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getDepartmentName(deptId) {
+      const d = state.departments.find((item) => item.id === deptId);
+      return d ? d.name : 'General Operations';
+    }
+
+    function getJobTitle(jobId) {
+      const j = state.jobs.find((item) => item.id === jobId);
+      return j ? j.title : 'Open Position';
+    }
+
+    function getStatusBadgeClass(status) {
+      switch (status) {
+        case 'Successful':
+          return 'bg-emerald-100 text-emerald-900 border-emerald-300';
+        case 'Interview Scheduled':
+          return 'bg-teal-100 text-teal-900 border-teal-300';
+        case 'Shortlisted':
+          return 'bg-cyan-100 text-cyan-900 border-cyan-300';
+        case 'Under Review':
+          return 'bg-amber-100 text-amber-900 border-amber-300';
+        case 'Unsuccessful':
+          return 'bg-rose-100 text-rose-900 border-rose-300';
+        case 'Application Received':
+        default:
+          return 'bg-slate-100 text-slate-800 border-slate-300';
+      }
+    }
+
+    function nowStamp() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    /* =========================================================================
+       NAVIGATION & ROUTING
+       ========================================================================= */
+
+    function navigateTo(route, jobId = null) {
+      state.currentRoute = route;
+      if (jobId) {
+        state.preselectedJobId = jobId;
+      }
+      saveState();
+      updateActiveNav();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAdminPortal() {
+      if (state.adminAuthenticated) {
+        navigateTo('admin-dashboard');
+      } else {
+        navigateTo('admin-login');
+      }
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !shouldOpen);
+      openIcon.classList.toggle('hidden', shouldOpen);
+      closeIcon.classList.toggle('hidden', !shouldOpen);
+      btn.setAttribute('aria-expanded', String(shouldOpen));
+    }
+
+    function updateActiveNav() {
+      const route = state.currentRoute;
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const target = btn.getAttribute('data-nav');
+        const isAdminRoute = route === 'admin-login' || route === 'admin-dashboard';
+        const active = target === route || (target === 'admin' && isAdminRoute);
+        btn.classList.toggle('bg-spenza-mint', active && target !== 'admin');
+        btn.classList.toggle('text-spenza-dark', active && target !== 'admin');
+        btn.classList.toggle('font-semibold', active);
+      });
+    }
+
+    function syncFooterInfo() {
+      document.getElementById('footer-address').textContent = state.settings.officeAddress;
+      document.getElementById('footer-email').textContent = state.settings.contactEmail;
+      document.getElementById('footer-phone').textContent = state.settings.contactPhone;
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+    }
+
+    /* =========================================================================
+       PAGE 1: HOME VIEW
+       ========================================================================= */
+
+    function renderHomeView() {
+      const publishedJobs = state.jobs.filter((j) => j.status === 'Published');
+      const featuredJobs = publishedJobs.slice(0, 3);
+      const currentEmployees = state.employees.length;
+
+      return `
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-spenza-dark via-[#194A3C] to-spenza-emerald text-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs sm:text-sm font-medium">
+                  <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                  <span>Official SPENZA Recruitment Drive &bull; Target: ${state.settings.recruitmentTarget.toLocaleString()}+ Employees</span>
+                </div>
+
+                <p class="text-spenza-mint font-semibold tracking-wide text-sm sm:text-base">
+                  ${escapeHtml(state.settings.tagline)}
+                </p>
+
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1]">
+                  BUILD YOUR FUTURE WITH SPENZA
+                </h1>
+
+                <p class="text-white/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+                  Discover career opportunities, develop your skills and become part of a team working towards better production for the community.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                  <button type="button" onclick="navigateTo('jobs')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-spenza-dark font-display font-bold text-sm sm:text-base hover:bg-spenza-mint transition shadow-md">
+                    <span>Explore Available Jobs</span>
+                    <span>&rarr;</span>
+                  </button>
+                  <button type="button" onclick="navigateTo('apply')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-spenza-emerald text-white font-display font-bold text-sm sm:text-base border border-white/25 hover:bg-spenza-emeraldHover transition shadow-md">
+                    <span>Apply Now</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Recruitment Target Highlight Card -->
+              <div class="lg:col-span-5">
+                <div class="bg-white text-spenza-text rounded-2xl p-6 sm:p-8 shadow-card border border-white/40">
+                  <div class="flex items-center justify-between border-b border-spenza-border pb-4 mb-5">
+                    <div>
+                      <p class="text-xs font-bold uppercase tracking-wider text-spenza-emerald">Recruitment Announcement</p>
+                      <h2 class="font-display font-bold text-xl text-spenza-dark mt-0.5">3,500+ Workforce Expansion</h2>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-spenza-mint text-spenza-dark flex items-center justify-center font-display font-extrabold text-lg">
+                      KES
+                    </div>
+                  </div>
+
+                  <p class="text-sm text-spenza-muted leading-relaxed mb-5">
+                    SPENZA is expanding production, engineering, quality assurance, logistics, and operational teams directly for our own facilities. Standard applications are <strong class="text-spenza-dark">FREE</strong>.
+                  </p>
+
+                  <div class="grid grid-cols-2 gap-3.5 mb-5">
+                    <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border">
+                      <p class="text-xs text-spenza-muted font-medium">Recruitment Target</p>
+                      <p class="font-display font-extrabold text-2xl text-spenza-dark mt-1">${state.settings.recruitmentTarget.toLocaleString()}+</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border">
+                      <p class="text-xs text-spenza-muted font-medium">Open Roles Now</p>
+                      <p class="font-display font-extrabold text-2xl text-spenza-emerald mt-1">${publishedJobs.length}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border">
+                      <p class="text-xs text-spenza-muted font-medium">Onboarded Staff</p>
+                      <p class="font-display font-extrabold text-2xl text-spenza-dark mt-1">${currentEmployees}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border">
+                      <p class="text-xs text-spenza-muted font-medium">Standard Application</p>
+                      <p class="font-display font-extrabold text-2xl text-spenza-emerald mt-1">FREE</p>
+                    </div>
+                  </div>
+
+                  <button type="button" onclick="navigateTo('status')" class="w-full py-2.5 px-4 rounded-xl border border-spenza-dark/20 text-spenza-dark font-semibold text-sm hover:bg-spenza-mint/60 transition">
+                    Already Applied? Track Application Status &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Job Opportunities -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-spenza-emerald">Current Openings</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-spenza-dark mt-1">Featured Job Opportunities</h2>
+            </div>
+            <button type="button" onclick="navigateTo('jobs')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-spenza-dark hover:text-spenza-emerald transition">
+              <span>View All ${publishedJobs.length} Open Positions</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${featuredJobs.map((job) => `
+              <div class="bg-white rounded-2xl p-6 border border-spenza-border shadow-soft flex flex-col justify-between hover:border-spenza-emerald transition">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-spenza-mint text-spenza-dark">${escapeHtml(getDepartmentName(job.departmentId))}</span>
+                    <span class="text-xs font-medium text-spenza-muted">${escapeHtml(job.employmentType)}</span>
+                  </div>
+                  <h3 class="font-display font-bold text-lg text-spenza-dark mb-2">${escapeHtml(job.title)}</h3>
+                  <p class="text-sm text-spenza-muted line-clamp-2 mb-4">${escapeHtml(job.description)}</p>
+                  <div class="space-y-1.5 text-xs text-spenza-text border-t border-spenza-border pt-3 mb-5">
+                    <p><strong class="text-spenza-dark">Location:</strong> ${escapeHtml(job.location)}</p>
+                    <p><strong class="text-spenza-dark">Compensation:</strong> ${escapeHtml(job.salary || 'Competitive (KES)')}</p>
+                    <p><strong class="text-spenza-dark">Deadline:</strong> ${escapeHtml(job.deadline)}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="navigateTo('apply', '${job.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-spenza-dark text-white text-sm font-semibold hover:bg-spenza-emerald transition">
+                    Apply Now
+                  </button>
+                  <button type="button" onclick="openJobDetailsModal('${job.id}')" class="py-2.5 px-3.5 rounded-xl border border-spenza-border text-sm font-medium text-spenza-dark hover:bg-spenza-bg transition">
+                    Details
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Why Work With SPENZA? -->
+        <section class="bg-white border-y border-spenza-border py-14 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+              <span class="text-xs font-bold uppercase tracking-wider text-spenza-emerald">Employee Value</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-spenza-dark mt-1">Why Work With SPENZA?</h2>
+              <p class="text-spenza-muted text-sm sm:text-base mt-2">We build lasting careers rooted in safety, fair pay in KES, technical training, and meaningful community impact.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="p-6 rounded-2xl bg-spenza-bg border border-spenza-border">
+                <div class="w-10 h-10 rounded-xl bg-spenza-dark text-white flex items-center justify-center font-bold mb-4">01</div>
+                <h3 class="font-display font-bold text-base text-spenza-dark mb-1.5">Direct Company Roles</h3>
+                <p class="text-sm text-spenza-muted">Join SPENZA directly across our 3,500+ employee expansion with clear career pathways.</p>
+              </div>
+              <div class="p-6 rounded-2xl bg-spenza-bg border border-spenza-border">
+                <div class="w-10 h-10 rounded-xl bg-spenza-emerald text-white flex items-center justify-center font-bold mb-4">02</div>
+                <h3 class="font-display font-bold text-base text-spenza-dark mb-1.5">Skills &amp; Technical Growth</h3>
+                <p class="text-sm text-spenza-muted">Hands-on operational training, machinery &amp; quality standards, and internal promotions.</p>
+              </div>
+              <div class="p-6 rounded-2xl bg-spenza-bg border border-spenza-border">
+                <div class="w-10 h-10 rounded-xl bg-spenza-dark text-white flex items-center justify-center font-bold mb-4">03</div>
+                <h3 class="font-display font-bold text-base text-spenza-dark mb-1.5">Safety First Culture</h3>
+                <p class="text-sm text-spenza-muted">Structured workplace safety, modern equipment protocols, and dignified working conditions.</p>
+              </div>
+              <div class="p-6 rounded-2xl bg-spenza-bg border border-spenza-border">
+                <div class="w-10 h-10 rounded-xl bg-spenza-emerald text-white flex items-center justify-center font-bold mb-4">04</div>
+                <h3 class="font-display font-bold text-base text-spenza-dark mb-1.5">Community Impact</h3>
+                <p class="text-sm text-spenza-muted">Every shift supports better production for the community and local economic livelihoods.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mission & Vision + How to Apply -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="bg-spenza-dark text-white rounded-2xl p-7 sm:p-8 shadow-soft">
+              <span class="text-xs font-bold uppercase tracking-wider text-spenza-mint">Our Mission</span>
+              <h3 class="font-display font-bold text-2xl mt-2 mb-3">Better Production for the Community</h3>
+              <p class="text-white/85 text-sm sm:text-base leading-relaxed">
+                To deliver reliable, high-quality production through skilled people, disciplined operations, and responsible practices that uplift households and communities.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-7 sm:p-8 border border-spenza-border shadow-soft">
+              <span class="text-xs font-bold uppercase tracking-wider text-spenza-emerald">Our Vision</span>
+              <h3 class="font-display font-bold text-2xl text-spenza-dark mt-2 mb-3">A Benchmark in Sustainable Production</h3>
+              <p class="text-spenza-muted text-sm sm:text-base leading-relaxed">
+                To be a trusted, high-performing production enterprise recognized for operational excellence, fair employment opportunities, and positive community transformation.
+              </p>
+            </div>
+          </div>
+
+          <!-- How to Apply Steps -->
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-spenza-emerald">Simple &amp; Transparent</span>
+                <h2 class="font-display font-bold text-2xl text-spenza-dark mt-0.5">How to Apply</h2>
+              </div>
+              <button type="button" onclick="navigateTo('apply')" class="px-5 py-2.5 rounded-xl bg-spenza-emerald text-white font-semibold text-sm hover:bg-spenza-emeraldHover transition self-start md:self-auto">
+                Start Your Application
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border">
+                <p class="text-xs font-bold text-spenza-emerald">STEP 1</p>
+                <h4 class="font-display font-bold text-spenza-dark mt-1">Browse Vacancies</h4>
+                <p class="text-xs text-spenza-muted mt-1">Filter open SPENZA roles by department, location, or employment type.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border">
+                <p class="text-xs font-bold text-spenza-emerald">STEP 2</p>
+                <h4 class="font-display font-bold text-spenza-dark mt-1">Complete Form &amp; Docs</h4>
+                <p class="text-xs text-spenza-muted mt-1">Fill personal, education, and work details and attach your CV and certificates.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border">
+                <p class="text-xs font-bold text-spenza-emerald">STEP 3</p>
+                <h4 class="font-display font-bold text-spenza-dark mt-1">Get Reference Code</h4>
+                <p class="text-xs text-spenza-muted mt-1">Receive a unique reference number (SPZ-2026-XXXXXX) immediately.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border">
+                <p class="text-xs font-bold text-spenza-emerald">STEP 4</p>
+                <h4 class="font-display font-bold text-spenza-dark mt-1">Track Progress</h4>
+                <p class="text-xs text-spenza-muted mt-1">Check real-time review, shortlisting, interview, and selection updates.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact Strip -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+          <div class="bg-spenza-mint/70 border border-spenza-border rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <h3 class="font-display font-bold text-xl text-spenza-dark">Have Questions About SPENZA Recruitment?</h3>
+              <p class="text-sm text-spenza-muted mt-1">
+                Email: <strong class="text-spenza-dark">${escapeHtml(state.settings.contactEmail)}</strong> &bull;
+                Phone: <strong class="text-spenza-dark">${escapeHtml(state.settings.contactPhone)}</strong> &bull;
+                Location: <strong class="text-spenza-dark">${escapeHtml(state.settings.officeAddress)}</strong>
+              </p>
+            </div>
+            <button type="button" onclick="navigateTo('contact')" class="px-5 py-3 rounded-xl bg-spenza-dark text-white font-semibold text-sm hover:bg-spenza-emerald transition whitespace-nowrap">
+              Contact Us &amp; FAQs
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       PAGE 2: ABOUT SPENZA VIEW
+       ========================================================================= */
+
+    function renderAboutView() {
+      return `
+        <section class="bg-spenza-dark text-white py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-spenza-mint">About SPENZA</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl mt-2">Better Production for the Community.</h1>
+            <p class="text-white/85 max-w-3xl mt-3 text-base sm:text-lg leading-relaxed">
+              SPENZA is a growth-focused production enterprise recruiting over <strong class="text-white">${state.settings.recruitmentTarget.toLocaleString()}+ employees</strong> directly into its operations to power reliable output, skill development, and community prosperity.
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft">
+              <h2 class="font-display font-bold text-xl text-spenza-dark mb-3">Company Introduction &amp; Background</h2>
+              <p class="text-sm sm:text-base text-spenza-muted leading-relaxed mb-4">
+                SPENZA was established with a clear operational mandate: combine disciplined production processes, modern equipment maintenance, and capable local talent to deliver dependable goods and services.
+              </p>
+              <p class="text-sm sm:text-base text-spenza-muted leading-relaxed">
+                As demand grows across our production lines, engineering workshops, quality laboratories, and logistics hubs, SPENZA recruits directly for its own workforce—ensuring accountability, fair compensation in KES, and long-term stability.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft flex flex-col justify-between">
+              <div>
+                <h2 class="font-display font-bold text-xl text-spenza-dark mb-3">Mission &amp; Vision</h2>
+                <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border mb-4">
+                  <p class="text-xs font-bold uppercase text-spenza-emerald">Mission</p>
+                  <p class="text-sm text-spenza-text mt-1">To achieve better production for the community through safe, efficient, and quality-driven operations led by empowered employees.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border">
+                  <p class="text-xs font-bold uppercase text-spenza-dark">Vision</p>
+                  <p class="text-sm text-spenza-text mt-1">To build a resilient, high-capacity production organization that sets regional standards in workforce growth and community contribution.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft">
+              <h2 class="font-display font-bold text-xl text-spenza-dark mb-4">Company Objectives</h2>
+              <ul class="space-y-3 text-sm text-spenza-muted">
+                <li class="flex items-start gap-2.5"><span class="text-spenza-emerald font-bold">&#10003;</span><span>Scale direct employment toward our <strong class="text-spenza-dark">3,500+ employee</strong> recruitment target with structured onboarding.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-spenza-emerald font-bold">&#10003;</span><span>Maintain high production efficiency, minimal downtime, and rigorous quality assurance.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-spenza-emerald font-bold">&#10003;</span><span>Invest in technical skills, occupational safety, and clear career progression.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-spenza-emerald font-bold">&#10003;</span><span>Operate transparent, merit-based recruitment and employee management systems.</span></li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft">
+              <h2 class="font-display font-bold text-xl text-spenza-dark mb-4">Core Company Values</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="p-3.5 rounded-xl bg-spenza-bg border border-spenza-border">
+                  <h3 class="font-display font-bold text-sm text-spenza-dark">Integrity</h3>
+                  <p class="text-xs text-spenza-muted mt-1">Honest hiring, transparent records, and ethical conduct.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-spenza-bg border border-spenza-border">
+                  <h3 class="font-display font-bold text-sm text-spenza-dark">Quality &amp; Safety</h3>
+                  <p class="text-xs text-spenza-muted mt-1">Uncompromising product standards and zero-harm workplaces.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-spenza-bg border border-spenza-border">
+                  <h3 class="font-display font-bold text-sm text-spenza-dark">Accountability</h3>
+                  <p class="text-xs text-spenza-muted mt-1">Ownership of targets, equipment care, and team outcomes.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-spenza-bg border border-spenza-border">
+                  <h3 class="font-display font-bold text-sm text-spenza-dark">Community First</h3>
+                  <p class="text-xs text-spenza-muted mt-1">Creating dignified livelihoods and shared local value.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-r from-spenza-dark to-spenza-emerald text-white rounded-2xl p-6 sm:p-8 shadow-soft">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <h2 class="font-display font-bold text-xl mb-2">Why SPENZA Recruits Employees</h2>
+                <p class="text-sm text-white/85 leading-relaxed">
+                  Sustainable production cannot be automated alone—it requires observant operators, skilled technicians, careful quality analysts, and dependable coordinators. Recruiting directly allows SPENZA to train teams to our exact standards and retain experienced talent.
+                </p>
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-xl mb-2">Contribution to the Community</h2>
+                <p class="text-sm text-white/85 leading-relaxed">
+                  By targeting 3,500+ roles across manufacturing, technical trades, logistics, and administration, SPENZA strengthens household incomes, nurtures practical technical skills among youth and experienced workers, and supports reliable community supply chains.
+                </p>
+              </div>
+            </div>
+            <div class="mt-6 pt-5 border-t border-white/15 flex flex-wrap gap-3">
+              <button type="button" onclick="navigateTo('jobs')" class="px-5 py-2.5 rounded-xl bg-white text-spenza-dark font-bold text-sm hover:bg-spenza-mint transition">Explore Available Jobs</button>
+              <button type="button" onclick="navigateTo('apply')" class="px-5 py-2.5 rounded-xl bg-white/15 text-white font-semibold text-sm border border-white/25 hover:bg-white/25 transition">Apply Now</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       PAGE 3: AVAILABLE JOBS VIEW
+       ========================================================================= */
+
+    function renderJobsView() {
+      const publishedJobs = state.jobs.filter((j) => j.status === 'Published');
+      const locations = [...new Set(publishedJobs.map((j) => j.location))];
+      const empTypes = [...new Set(publishedJobs.map((j) => j.employmentType))];
+
+      return `
+        <section class="bg-spenza-dark text-white py-12">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-spenza-mint">Careers at SPENZA</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">Available Job Opportunities</h1>
+            <p class="text-white/80 mt-2 max-w-2xl text-sm sm:text-base">
+              Search and filter published vacancies across SPENZA departments. Click <strong>Apply Now</strong> on any role to pre-fill your application.
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-spenza-border shadow-soft mb-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              <div class="lg:col-span-2">
+                <label for="job-search" class="block text-xs font-semibold uppercase text-spenza-muted mb-1.5">Search Keywords</label>
+                <input id="job-search" type="text" oninput="filterJobsList()" placeholder="Title, skills, qualification..." class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+              </div>
+
+              <div>
+                <label for="job-filter-dept" class="block text-xs font-semibold uppercase text-spenza-muted mb-1.5">Department</label>
+                <select id="job-filter-dept" onchange="filterJobsList()" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald">
+                  <option value="">All Departments</option>
+                  ${state.departments.map((d) => `<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label for="job-filter-loc" class="block text-xs font-semibold uppercase text-spenza-muted mb-1.5">Location</label>
+                <select id="job-filter-loc" onchange="filterJobsList()" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald">
+                  <option value="">All Locations</option>
+                  ${locations.map((loc) => `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label for="job-filter-type" class="block text-xs font-semibold uppercase text-spenza-muted mb-1.5">Employment Type</label>
+                <select id="job-filter-type" onchange="filterJobsList()" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald">
+                  <option value="">All Types</option>
+                  ${empTypes.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="jobs-results-count" class="text-sm text-spenza-muted font-medium mb-4"></div>
+          <div id="jobs-list-container" class="space-y-5"></div>
+        </section>
+      `;
+    }
+
+    function filterJobsList() {
+      const q = (document.getElementById('job-search')?.value || '').trim().toLowerCase();
+      const dept = document.getElementById('job-filter-dept')?.value || '';
+      const loc = document.getElementById('job-filter-loc')?.value || '';
+      const type = document.getElementById('job-filter-type')?.value || '';
+
+      const published = state.jobs.filter((j) => j.status === 'Published');
+      const filtered = published.filter((job) => {
+        const deptName = getDepartmentName(job.departmentId).toLowerCase();
+        const matchesQ =
+          !q ||
+          job.title.toLowerCase().includes(q) ||
+          job.description.toLowerCase().includes(q) ||
+          job.qualifications.toLowerCase().includes(q) ||
+          job.responsibilities.toLowerCase().includes(q) ||
+          deptName.includes(q);
+        const matchesDept = !dept || job.departmentId === dept;
+        const matchesLoc = !loc || job.location === loc;
+        const matchesType = !type || job.employmentType === type;
+        return matchesQ && matchesDept && matchesLoc && matchesType;
+      });
+
+      const countEl = document.getElementById('jobs-results-count');
+      const container = document.getElementById('jobs-list-container');
+      if (!countEl || !container) return;
+
+      countEl.textContent = `Showing ${filtered.length} published position${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-spenza-border">
+            <p class="font-display font-bold text-lg text-spenza-dark">No matching job vacancies found</p>
+            <p class="text-sm text-spenza-muted mt-1">Try clearing a filter or searching with broader keywords.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((job) => `
+        <article class="bg-white rounded-2xl p-6 sm:p-7 border border-spenza-border shadow-soft">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-4 border-b border-spenza-border">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-spenza-mint text-spenza-dark">${escapeHtml(getDepartmentName(job.departmentId))}</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-spenza-bg text-spenza-text border border-spenza-border">${escapeHtml(job.employmentType)}</span>
+                <span class="text-xs font-medium text-spenza-muted">&bull; ${escapeHtml(job.location)}</span>
+              </div>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-spenza-dark">${escapeHtml(job.title)}</h2>
+            </div>
+
+            <div class="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 shrink-0">
+              <div class="text-left lg:text-right">
+                ${job.salary ? `<p class="font-display font-bold text-sm sm:text-base text-spenza-emerald">${escapeHtml(job.salary)}</p>` : `<p class="text-xs text-spenza-muted">Compensation: KES Scale</p>`}
+                <p class="text-xs text-spenza-muted">Deadline: <strong class="text-spenza-dark">${escapeHtml(job.deadline)}</strong></p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openJobDetailsModal('${job.id}')" class="px-3.5 py-2.5 rounded-xl border border-spenza-border text-spenza-dark text-xs sm:text-sm font-semibold hover:bg-spenza-bg transition">
+                  Full Spec
+                </button>
+                <button type="button" onclick="navigateTo('apply', '${job.id}')" class="px-5 py-2.5 rounded-xl bg-spenza-dark text-white text-xs sm:text-sm font-semibold hover:bg-spenza-emerald transition shadow-sm">
+                  Apply Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm text-spenza-muted mt-4 leading-relaxed">${escapeHtml(job.description)}</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 pt-4 border-t border-spenza-border text-xs sm:text-sm">
+            <div>
+              <h3 class="font-display font-bold text-xs uppercase tracking-wider text-spenza-emerald mb-1">Responsibilities</h3>
+              <p class="text-spenza-text leading-relaxed">${escapeHtml(job.responsibilities)}</p>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xs uppercase tracking-wider text-spenza-emerald mb-1">Qualifications</h3>
+              <p class="text-spenza-text leading-relaxed">${escapeHtml(job.qualifications)}</p>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xs uppercase tracking-wider text-spenza-emerald mb-1">Experience Required</h3>
+              <p class="text-spenza-text leading-relaxed">${escapeHtml(job.experience)}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openJobDetailsModal(jobId) {
+      const job = state.jobs.find((j) => j.id === jobId);
+      const modal = document.getElementById('job-details-modal');
+      const box = document.getElementById('job-details-modal-content');
+      if (!job || !modal || !box) return;
+
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-spenza-border">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-spenza-mint text-spenza-dark">${escapeHtml(getDepartmentName(job.departmentId))}</span>
+              <span class="text-xs font-medium text-spenza-muted">${escapeHtml(job.employmentType)} &bull; ${escapeHtml(job.location)}</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-spenza-dark">${escapeHtml(job.title)}</h3>
+          </div>
+          <button type="button" onclick="closeJobDetailsModal()" class="text-spenza-muted hover:text-spenza-dark font-bold text-xl leading-none">&times;</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4 p-4 rounded-xl bg-spenza-bg border border-spenza-border text-xs sm:text-sm">
+          <div><strong class="text-spenza-dark">Compensation:</strong> ${escapeHtml(job.salary || 'Competitive (KES)')}</div>
+          <div><strong class="text-spenza-dark">Application Deadline:</strong> ${escapeHtml(job.deadline)}</div>
+          <div><strong class="text-spenza-dark">Work Location:</strong> ${escapeHtml(job.location)}</div>
+          <div><strong class="text-spenza-dark">Employment Type:</strong> ${escapeHtml(job.employmentType)}</div>
+        </div>
+
+        <div class="space-y-4 text-sm">
+          <div>
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-spenza-emerald mb-1">Role Overview</h4>
+            <p class="text-spenza-muted leading-relaxed">${escapeHtml(job.description)}</p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-spenza-emerald mb-1">Key Responsibilities</h4>
+            <p class="text-spenza-text leading-relaxed">${escapeHtml(job.responsibilities)}</p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-spenza-emerald mb-1">Required Qualifications</h4>
+            <p class="text-spenza-text leading-relaxed">${escapeHtml(job.qualifications)}</p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-spenza-emerald mb-1">Experience Requirements</h4>
+            <p class="text-spenza-text leading-relaxed">${escapeHtml(job.experience)}</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-3 mt-6 pt-4 border-t border-spenza-border">
+          <button type="button" onclick="closeJobDetailsModal()" class="px-4 py-2.5 rounded-xl border border-spenza-border text-sm font-semibold text-spenza-dark hover:bg-spenza-bg">Close</button>
+          <button type="button" onclick="closeJobDetailsModal(); navigateTo('apply', '${job.id}')" class="px-6 py-2.5 rounded-xl bg-spenza-dark text-white text-sm font-bold hover:bg-spenza-emerald transition">Apply for This Role &rarr;</button>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeJobDetailsModal() {
+      document.getElementById('job-details-modal')?.classList.add('hidden');
+    }
+
+    /* =========================================================================
+       PAGE 4: JOB APPLICATION VIEW (SECTIONS A - F + PAYMENT/FEE OPTION)
+       ========================================================================= */
+
+    function renderApplicationView() {
+      const publishedJobs = state.jobs.filter((j) => j.status === 'Published');
+      const selectedJob = publishedJobs.find((j) => j.id === state.preselectedJobId) || publishedJobs[0] || null;
+      const priorityEnabled = Boolean(state.settings.priorityFeeEnabled);
+      const priorityAmount = Number(state.settings.priorityFeeAmount || 150);
+
+      return `
+        <section class="bg-spenza-dark text-white py-12">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-spenza-mint">Online Recruitment Form</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">SPENZA Job Application</h1>
+            <p class="text-white/80 mt-2 max-w-2xl text-sm sm:text-base">
+              Complete all sections accurately. Standard applications are <strong class="text-white">FREE</strong>, and you will receive a unique reference number upon submission.
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div id="application-confirmation-box" class="hidden mb-8"></div>
+
+          <form id="spenza-application-form" onsubmit="handleApplicationSubmit(event)" class="space-y-8">
+            <!-- D. JOB INFORMATION -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft">
+              <h2 class="font-display font-bold text-lg text-spenza-dark border-b border-spenza-border pb-3 mb-5">
+                D. Job Information
+              </h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="app-job" class="block text-sm font-semibold text-spenza-dark mb-1">Position Applied For *</label>
+                  <select id="app-job" name="jobId" required onchange="syncDepartmentWithJob()" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald">
+                    ${publishedJobs.map((j) => `<option value="${j.id}" ${selectedJob && j.id === selectedJob.id ? 'selected' : ''}>${escapeHtml(j.title)} (${escapeHtml(j.location)})</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label for="app-dept" class="block text-sm font-semibold text-spenza-dark mb-1">Department *</label>
+                  <select id="app-dept" name="departmentId" required class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald">
+                    ${state.departments.map((d) => `<option value="${d.id}" ${selectedJob && d.id === selectedJob.departmentId ? 'selected' : ''}>${escapeHtml(d.name)}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- A. PERSONAL INFORMATION -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft">
+              <h2 class="font-display font-bold text-lg text-spenza-dark border-b border-spenza-border pb-3 mb-5">
+                A. Personal Information
+              </h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="app-fullname" class="block text-sm font-semibold text-spenza-dark mb-1">Full Name *</label>
+                  <input id="app-fullname" name="fullName" type="text" required placeholder="e.g. Wanjiku Mwangi" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+                </div>
+                <div>
+                  <label for="app-email" class="block text-sm font-semibold text-spenza-dark mb-1">Email Address *</label>
+                  <input id="app-email" name="email" type="email" required placeholder="name@example.co.ke" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+                </div>
+                <div>
+                  <label for="app-phone" class="block text-sm font-semibold text-spenza-dark mb-1">Phone Number *</label>
+                  <input id="app-phone" name="phone" type="tel" required placeholder="+254 7XX XXX XXX" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+                </div>
+                <div>
+                  <label for="app-location" class="block text-sm font-semibold text-spenza-dark mb-1">Location (Town / County) *</label>
+                  <input id="app-location" name="location" type="text" required placeholder="e.g. Nairobi / Kirinyaga / Nakuru" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="app-dob" class="block text-sm font-semibold text-spenza-dark mb-1">Date of Birth <span class="text-xs font-normal text-spenza-muted">(If required by role)</span></label>
+                  <input id="app-dob" name="dob" type="date" class="w-full sm:w-1/2 px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+                </div>
+              </div>
+            </div>
+
+            <!-- B. EDUCATION INFORMATION -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft">
+              <h2 class="font-display font-bold text-lg text-spenza-dark border-b border-spenza-border pb-3 mb-5">
+                B. Education Information
+              </h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="app-edu-level" class="block text-sm font-semibold text-spenza-dark mb-1">Highest Education Level *</label>
+                  <select id="app-edu-level" name="educationLevel" required class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald">
+                    <option value="">Select level...</option>
+                    <option value="KCSE / Secondary">KCSE / Secondary</option>
+                    <option value="Certificate / TVET">Certificate / TVET</option>
+                    <option value="Diploma">Diploma</option>
+                    <option value="Bachelor’s Degree">Bachelor’s Degree</option>
+                    <option value="Postgraduate">Postgraduate</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="app-institution" class="block text-sm font-semibold text-spenza-dark mb-1">Institution *</label>
+                  <input id="app-institution" name="institution" type="text" required placeholder="School / College / University" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+                </div>
+                <div>
+                  <label for="app-course" class="block text-sm font-semibold text-spenza-dark mb-1">Course or Qualification *</label>
+                  <input id="app-course" name="course" type="text" required placeholder="e.g. Diploma in Mechanical Eng." class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+                </div>
+              </div>
+            </div>
+
+            <!-- C. EMPLOYMENT INFORMATION -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft">
+              <h2 class="font-display font-bold text-lg text-spenza-dark border-b border-spenza-border pb-3 mb-5">
+                C. Employment Information
+              </h2>
+              <div class="space-y-4">
+                <div>
+                  <label for="app-experience" class="block text-sm font-semibold text-spenza-dark mb-1">Previous Work Experience *</label>
+                  <textarea id="app-experience" name="experience" rows="3" required placeholder="Summarize previous roles, employers, duties, and duration..." class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="app-skills" class="block text-sm font-semibold text-spenza-dark mb-1">Skills *</label>
+                    <input id="app-skills" name="skills" type="text" required placeholder="e.g. Machine operation, safety compliance, QA" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+                  </div>
+                  <div>
+                    <label for="app-qualifications" class="block text-sm font-semibold text-spenza-dark mb-1">Relevant Qualifications *</label>
+                    <input id="app-qualifications" name="qualifications" type="text" required placeholder="e.g. Trade test, certifications, licenses" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- E. DOCUMENT UPLOAD -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft">
+              <h2 class="font-display font-bold text-lg text-spenza-dark border-b border-spenza-border pb-3 mb-5">
+                E. Document Upload
+              </h2>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border">
+                  <label for="doc-cv" class="block text-sm font-semibold text-spenza-dark mb-1">Curriculum Vitae (CV) *</label>
+                  <p class="text-xs text-spenza-muted mb-2.5">Required (PDF, DOC, DOCX, JPG, PNG &bull; Max 5 MB)</p>
+                  <input id="doc-cv" type="file" required accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="previewSelectedFiles()" class="w-full text-xs text-spenza-muted file:mr-2.5 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-spenza-dark file:text-white hover:file:bg-spenza-emerald" />
+                </div>
+
+                <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border">
+                  <label for="doc-certs" class="block text-sm font-semibold text-spenza-dark mb-1">Academic Certificates</label>
+                  <p class="text-xs text-spenza-muted mb-2.5">Where required by role (Max 5 MB each)</p>
+                  <input id="doc-certs" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="previewSelectedFiles()" class="w-full text-xs text-spenza-muted file:mr-2.5 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-spenza-mint file:text-spenza-dark hover:file:bg-spenza-emerald hover:file:text-white" />
+                </div>
+
+                <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border">
+                  <label for="doc-other" class="block text-sm font-semibold text-spenza-dark mb-1">Supporting Documents</label>
+                  <p class="text-xs text-spenza-muted mb-2.5">Testimonials, ID/licenses, etc. (Max 5 MB each)</p>
+                  <input id="doc-other" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="previewSelectedFiles()" class="w-full text-xs text-spenza-muted file:mr-2.5 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-spenza-mint file:text-spenza-dark hover:file:bg-spenza-emerald hover:file:text-white" />
+                </div>
+              </div>
+              <div id="doc-file-preview" class="mt-4 hidden p-3.5 rounded-xl bg-spenza-bg border border-spenza-border text-xs text-spenza-text"></div>
+            </div>
+
+            <!-- APPLICATION FEE / SUBMISSION OPTION SECTION -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft">
+              <h2 class="font-display font-bold text-lg text-spenza-dark border-b border-spenza-border pb-2 mb-2">
+                Application Submission Option (KES)
+              </h2>
+              <p class="text-xs sm:text-sm text-spenza-muted mb-5">
+                Standard application is always <strong>FREE</strong>. Priority Application Processing (KSh ${escapeHtml(priorityAmount)}) remains disabled pending legal approval in Kenya and never guarantees employment or selection.
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="flex items-start gap-3 p-4 rounded-xl border-2 border-spenza-emerald bg-spenza-mint/35 cursor-pointer">
+                  <input type="radio" name="appOption" value="standard" checked class="mt-1 accent-spenza-emerald" />
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-bold text-sm text-spenza-dark">STANDARD APPLICATION</span>
+                      <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-spenza-emerald text-white">FREE</span>
+                    </div>
+                    <p class="text-xs text-spenza-muted mt-1">Full application review and status tracking at zero cost to applicants.</p>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-4 rounded-xl border border-spenza-border ${priorityEnabled ? 'bg-white cursor-pointer' : 'bg-spenza-bg/70 opacity-75 cursor-not-allowed'}">
+                  <input type="radio" name="appOption" value="priority" ${priorityEnabled ? '' : 'disabled'} class="mt-1 accent-spenza-emerald" />
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-display font-bold text-sm text-spenza-dark">PRIORITY APPLICATION PROCESSING</span>
+                      <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">KSh ${escapeHtml(priorityAmount)}</span>
+                    </div>
+                    <p class="text-xs text-spenza-muted mt-1">
+                      ${priorityEnabled
+                        ? 'Enabled by administrator. Payment never guarantees employment or selection.'
+                        : 'Currently disabled pending legal approval in Kenya. Payment never guarantees selection.'}
+                    </p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- F. DECLARATION -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft">
+              <h2 class="font-display font-bold text-lg text-spenza-dark border-b border-spenza-border pb-3 mb-4">
+                F. Declaration &amp; Privacy Notice
+              </h2>
+              <p class="text-xs text-spenza-muted bg-spenza-bg p-3.5 rounded-xl border border-spenza-border mb-4 leading-relaxed">
+                ${escapeHtml(state.settings.privacyNotice)}
+              </p>
+
+              <div class="space-y-3 text-sm">
+                <label class="flex items-start gap-2.5 cursor-pointer">
+                  <input type="checkbox" required class="mt-1 w-4 h-4 accent-spenza-emerald" />
+                  <span>I confirm that the information provided in this application is accurate and complete to the best of my knowledge. *</span>
+                </label>
+                <label class="flex items-start gap-2.5 cursor-pointer">
+                  <input type="checkbox" required class="mt-1 w-4 h-4 accent-spenza-emerald" />
+                  <span>I have read and accept SPENZA’s recruitment privacy notice. *</span>
+                </label>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-spenza-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p class="text-xs text-spenza-muted">A unique SPENZA reference number will be generated immediately upon submission.</p>
+                <button type="submit" class="px-7 py-3.5 rounded-xl bg-spenza-dark text-white font-display font-bold text-sm sm:text-base hover:bg-spenza-emerald transition shadow-md">
+                  Submit Application &rarr;
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+      `;
+    }
+
+    function syncDepartmentWithJob() {
+      const jobSelect = document.getElementById('app-job');
+      const deptSelect = document.getElementById('app-dept');
+      if (!jobSelect || !deptSelect) return;
+      const job = state.jobs.find((j) => j.id === jobSelect.value);
+      if (job && job.departmentId) {
+        deptSelect.value = job.departmentId;
+      }
+    }
+
+    function previewSelectedFiles() {
+      const previewEl = document.getElementById('doc-file-preview');
+      if (!previewEl) return;
+      const cvRes = SpenzaApiService.validateFileList(document.getElementById('doc-cv')?.files, false);
+      const certRes = SpenzaApiService.validateFileList(document.getElementById('doc-certs')?.files, false);
+      const otherRes = SpenzaApiService.validateFileList(document.getElementById('doc-other')?.files, false);
+
+      if (!cvRes.valid || !certRes.valid || !otherRes.valid) {
+        const errMsg = cvRes.error || certRes.error || otherRes.error;
+        previewEl.classList.remove('hidden');
+        previewEl.className = 'mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-800';
+        previewEl.textContent = errMsg;
+        return;
+      }
+
+      const allFiles = [...cvRes.files, ...certRes.files, ...otherRes.files];
+      if (!allFiles.length) {
+        previewEl.classList.add('hidden');
+        return;
+      }
+
+      previewEl.classList.remove('hidden');
+      previewEl.className = 'mt-4 p-3.5 rounded-xl bg-spenza-bg border border-spenza-border text-xs text-spenza-text';
+      previewEl.innerHTML = `
+        <p class="font-bold text-spenza-dark mb-1.5">Selected Files (${allFiles.length}):</p>
+        <ul class="space-y-1">
+          ${allFiles.map((f) => `<li>&bull; <strong>${escapeHtml(f.name)}</strong> <span class="text-spenza-muted">(${f.sizeKb} KB)</span></li>`).join('')}
+        </ul>
+      `;
+    }
+
+    async function handleApplicationSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const data = new FormData(form);
+
+      const cvCheck = SpenzaApiService.validateFileList(document.getElementById('doc-cv')?.files, true);
+      if (!cvCheck.valid) {
+        showToast(cvCheck.error, 'error');
+        return;
+      }
+      const certCheck = SpenzaApiService.validateFileList(document.getElementById('doc-certs')?.files, false);
+      if (!certCheck.valid) {
+        showToast(certCheck.error, 'error');
+        return;
+      }
+      const otherCheck = SpenzaApiService.validateFileList(document.getElementById('doc-other')?.files, false);
+      if (!otherCheck.valid) {
+        showToast(otherCheck.error, 'error');
+        return;
+      }
+
+      const payload = {
+        fullName: String(data.get('fullName') || ''),
+        email: String(data.get('email') || ''),
+        phone: String(data.get('phone') || ''),
+        location: String(data.get('location') || ''),
+        dob: String(data.get('dob') || ''),
+        educationLevel: String(data.get('educationLevel') || ''),
+        institution: String(data.get('institution') || ''),
+        course: String(data.get('course') || ''),
+        experience: String(data.get('experience') || ''),
+        skills: String(data.get('skills') || ''),
+        qualifications: String(data.get('qualifications') || ''),
+        jobId: String(data.get('jobId') || ''),
+        option: String(data.get('appOption') || 'standard'),
+        documents: [...cvCheck.files, ...certCheck.files, ...otherCheck.files].map((f) => f.name)
+      };
+
+      const validationErrors = SpenzaApiService.validateApplicationPayload(payload);
+      if (validationErrors.length > 0) {
+        showToast(validationErrors[0], 'error');
+        return;
+      }
+
+      const newApp = await SpenzaApiService.submitApplication(payload);
+      const refNum = newApp.referenceNumber;
+
+      showToast(`Application submitted! Reference: ${refNum}`, 'success');
+
+      const confirmBox = document.getElementById('application-confirmation-box');
+      if (confirmBox) {
+        confirmBox.classList.remove('hidden');
+        confirmBox.innerHTML = `
+          <div class="bg-spenza-mint/80 border-2 border-spenza-emerald rounded-2xl p-6 sm:p-8 shadow-soft">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-spenza-dark">Application Received</span>
+                <h2 class="font-display font-extrabold text-2xl text-spenza-dark mt-1">Reference Number: ${escapeHtml(refNum)}</h2>
+                <p class="text-sm text-spenza-text mt-1">
+                  Thank you, <strong>${escapeHtml(newApp.fullName)}</strong>. Your application for <strong>${escapeHtml(getJobTitle(newApp.jobId))}</strong> has been recorded.
+                </p>
+                <p class="text-xs text-spenza-muted mt-2">
+                  Application Status: <strong>Application Received</strong> &bull; Payment Status: <strong>${escapeHtml(newApp.paymentStatus)}</strong>
+                </p>
+              </div>
+              <button type="button" onclick="navigateTo('status')" class="px-5 py-3 rounded-xl bg-spenza-dark text-white font-semibold text-sm hover:bg-spenza-emerald transition shrink-0">
+                Track Status Now &rarr;
+              </button>
+            </div>
+          </div>
+        `;
+        confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      form.reset();
+      const previewEl = document.getElementById('doc-file-preview');
+      if (previewEl) previewEl.classList.add('hidden');
+    }
+
+    /* =========================================================================
+       PAGE 5: CONTACT US VIEW
+       ========================================================================= */
+
+    function renderContactView() {
+      const faqs = [
+        {
+          q: 'Is applying for a job at SPENZA free?',
+          a: 'Yes. Standard job applications to SPENZA are FREE. Optional Priority Application Processing (KSh 150) is currently disabled pending legal approval and never guarantees employment.'
+        },
+        {
+          q: 'How many employees is SPENZA recruiting?',
+          a: `SPENZA has a recruitment target of ${state.settings.recruitmentTarget.toLocaleString()}+ employees directly for our own production, engineering, quality, logistics, and support operations.`
+        },
+        {
+          q: 'How do I check my application progress?',
+          a: 'Go to Application Status and enter your unique reference number (e.g., SPZ-2026-482101) along with your registered email address or phone number.'
+        },
+        {
+          q: 'Can I apply for more than one role?',
+          a: 'Yes, provided you meet the qualifications and submit accurate details and required documents for each position.'
+        }
+      ];
+
+      return `
+        <section class="bg-spenza-dark text-white py-12">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-spenza-mint">Get in Touch</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">Contact SPENZA</h1>
+            <p class="text-white/80 mt-2 max-w-2xl text-sm sm:text-base">
+              Reach out to our recruitment desk for assistance with vacancies, applications, or general inquiries.
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft">
+              <h2 class="font-display font-bold text-xl text-spenza-dark mb-4">Send a Message</h2>
+              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-name" class="block text-sm font-semibold text-spenza-dark mb-1">Your Name *</label>
+                    <input id="contact-name" name="name" type="text" required placeholder="Full name" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+                  </div>
+                  <div>
+                    <label for="contact-email" class="block text-sm font-semibold text-spenza-dark mb-1">Email Address *</label>
+                    <input id="contact-email" name="email" type="email" required placeholder="you@example.co.ke" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+                  </div>
+                </div>
+                <div>
+                  <label for="contact-subject" class="block text-sm font-semibold text-spenza-dark mb-1">Subject *</label>
+                  <input id="contact-subject" name="subject" type="text" required placeholder="How can we help?" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+                </div>
+                <div>
+                  <label for="contact-message" class="block text-sm font-semibold text-spenza-dark mb-1">Message *</label>
+                  <textarea id="contact-message" name="message" rows="4" required placeholder="Write your inquiry clearly..." class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald"></textarea>
+                </div>
+                <button type="submit" class="px-6 py-3 rounded-xl bg-spenza-dark text-white font-semibold text-sm hover:bg-spenza-emerald transition shadow-sm">
+                  Submit Message
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-5 space-y-6">
+              <div class="bg-white rounded-2xl p-6 border border-spenza-border shadow-soft">
+                <h2 class="font-display font-bold text-lg text-spenza-dark mb-3">Official Contact Details</h2>
+                <div class="space-y-2.5 text-sm text-spenza-muted">
+                  <p><strong class="text-spenza-dark">Email:</strong> ${escapeHtml(state.settings.contactEmail)}</p>
+                  <p><strong class="text-spenza-dark">Telephone:</strong> ${escapeHtml(state.settings.contactPhone)}</p>
+                  <p><strong class="text-spenza-dark">Office Address:</strong> ${escapeHtml(state.settings.officeAddress)}</p>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-6 border border-spenza-border shadow-soft">
+                <h2 class="font-display font-bold text-lg text-spenza-dark mb-3">Frequently Asked Questions</h2>
+                <div class="space-y-3.5">
+                  ${faqs.map((item) => `
+                    <div class="p-3.5 rounded-xl bg-spenza-bg border border-spenza-border">
+                      <h3 class="font-display font-bold text-xs sm:text-sm text-spenza-dark">${escapeHtml(item.q)}</h3>
+                      <p class="text-xs text-spenza-muted mt-1 leading-relaxed">${escapeHtml(item.a)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    async function handleContactSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const data = new FormData(form);
+      const payload = {
+        name: String(data.get('name') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        subject: String(data.get('subject') || '').trim(),
+        message: String(data.get('message') || '').trim()
+      };
+      await SpenzaApiService.request('/contact', { method: 'POST', body: JSON.stringify(payload) });
+      state.contactMessages.unshift({
+        id: 'msg-' + Date.now(),
+        ...payload,
+        createdAt: nowStamp()
+      });
+      saveState();
+      form.reset();
+      showToast('Your message has been sent to SPENZA.', 'success');
+    }
+
+    /* =========================================================================
+       PAGE 6: APPLICATION STATUS TRACKER VIEW
+       ========================================================================= */
+
+    function renderStatusView() {
+      return `
+        <section class="bg-spenza-dark text-white py-12">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-spenza-mint">Applicant Portal</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">Track Application Status</h1>
+            <p class="text-white/80 mt-2 max-w-2xl text-sm sm:text-base">
+              Enter your application reference number and your registered email address or phone number to view your own application progress.
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft mb-8">
+            <form onsubmit="handleStatusLookup(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="status-ref" class="block text-sm font-semibold text-spenza-dark mb-1">Application Reference Number *</label>
+                <input id="status-ref" type="text" required placeholder="e.g. SPZ-2026-482101" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm uppercase focus:outline-none focus:border-spenza-emerald" />
+              </div>
+              <div>
+                <label for="status-verify" class="block text-sm font-semibold text-spenza-dark mb-1">Registered Email or Phone *</label>
+                <input id="status-verify" type="text" required placeholder="e.g. daniel.rotich@example.co.ke or +254712345678" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+              </div>
+              <div class="sm:col-span-2 pt-1">
+                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-spenza-dark text-white font-semibold text-sm hover:bg-spenza-emerald transition shadow-sm">
+                  Check Application Status
+                </button>
+              </div>
+            </form>
+
+            <div class="mt-5 pt-4 border-t border-spenza-border text-xs text-spenza-muted">
+              Sample test lookup: Reference <strong class="text-spenza-dark">SPZ-2026-482101</strong> with email <strong class="text-spenza-dark">daniel.rotich@example.co.ke</strong>
+            </div>
+          </div>
+
+          <div id="status-result-container"></div>
+        </section>
+      `;
+    }
+
+    function handleStatusLookup(event) {
+      event.preventDefault();
+      const refInput = (document.getElementById('status-ref')?.value || '').trim().toUpperCase();
+      const verifyInput = (document.getElementById('status-verify')?.value || '').trim().toLowerCase();
+      const resultEl = document.getElementById('status-result-container');
+      if (!resultEl) return;
+
+      const cleanVerifyDigits = verifyInput.replace(/\D/g, '');
+
+      const match = state.applications.find((app) => {
+        const refMatches = app.referenceNumber.toUpperCase() === refInput;
+        const emailMatches = app.email.toLowerCase() === verifyInput;
+        const phoneDigits = app.phone.replace(/\D/g, '');
+        const phoneMatches = cleanVerifyDigits.length >= 7 && phoneDigits.endsWith(cleanVerifyDigits.slice(-9));
+        return refMatches && (emailMatches || phoneMatches);
+      });
+
+      if (!match) {
+        resultEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 border border-rose-200 text-rose-800 text-sm shadow-soft">
+            <strong>No matching application found.</strong> Please verify both your reference number and the email address or phone number used when applying.
+          </div>
+        `;
+        return;
+      }
+
+      const currentIdx = APPLICATION_STATUSES.indexOf(match.applicationStatus);
+
+      resultEl.innerHTML = `
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-card space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-spenza-border">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-spenza-emerald">Reference: ${escapeHtml(match.referenceNumber)}</span>
+              <h2 class="font-display font-bold text-2xl text-spenza-dark mt-0.5">${escapeHtml(match.fullName)}</h2>
+              <p class="text-sm text-spenza-muted">Position: <strong class="text-spenza-dark">${escapeHtml(getJobTitle(match.jobId))}</strong> &bull; Submitted: ${escapeHtml(match.submittedAt)}</p>
+            </div>
+            <span class="text-xs font-extrabold px-3.5 py-1.5 rounded-full border self-start sm:self-center ${getStatusBadgeClass(match.applicationStatus)}">
+              ${escapeHtml(match.applicationStatus)}
+            </span>
+          </div>
+
+          ${match.interviewSchedule ? `
+            <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 text-xs sm:text-sm text-teal-950">
+              <strong>Interview Details:</strong> ${escapeHtml(match.interviewSchedule)}
+            </div>
+          ` : ''}
+
+          <div>
+            <h3 class="font-display font-bold text-xs uppercase tracking-wider text-spenza-muted mb-3">Recruitment Stage Progress</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              ${APPLICATION_STATUSES.map((st, idx) => {
+                const reached = currentIdx >= idx && match.applicationStatus !== 'Unsuccessful';
+                const isCurrent = match.applicationStatus === st;
+                return `
+                  <div class="p-3 rounded-xl border text-xs ${isCurrent ? 'border-spenza-emerald bg-spenza-mint/60 font-bold text-spenza-dark' : reached ? 'border-spenza-border bg-spenza-bg text-spenza-text font-medium' : 'border-spenza-border/60 bg-white text-spenza-muted opacity-65'}">
+                    ${idx + 1}. ${escapeHtml(st)}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-spenza-border flex flex-wrap items-center justify-between gap-2 text-xs text-spenza-muted">
+            <span>Application Type: <strong class="text-spenza-dark">${escapeHtml(match.applicationType)}</strong></span>
+            <span>Payment Status: <strong class="text-spenza-dark">${escapeHtml(match.paymentStatus)}</strong></span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       PAGE 7: UNIFIED NODE.JS / EXPRESS / MYSQL BACKEND & SCHEMA VIEWER
+       ========================================================================= */
+
+    function renderBackendBlueprintView() {
+      const tab = state.backendTab || 'schema';
+      const snippets = {
+        schema: {
+          title: 'MySQL Database Schema (spenza_recruitment)',
+          code: `CREATE DATABASE IF NOT EXISTS spenza_recruitment CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE spenza_recruitment;
+
+CREATE TABLE admins (
+  admin_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('super_admin','hr_manager','recruiter') NOT NULL DEFAULT 'recruiter',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE departments (
+  department_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  department_name VARCHAR(120) NOT NULL UNIQUE,
+  description TEXT
+);
+
+CREATE TABLE jobs (
+  job_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  department_id INT UNSIGNED NOT NULL,
+  job_title VARCHAR(160) NOT NULL,
+  description TEXT NOT NULL,
+  requirements TEXT NOT NULL,
+  employment_type VARCHAR(60) NOT NULL DEFAULT 'Full-Time',
+  location VARCHAR(120) NOT NULL,
+  salary_range VARCHAR(100) DEFAULT NULL,
+  deadline DATE NOT NULL,
+  status ENUM('Published','Closed','Archived') NOT NULL DEFAULT 'Published',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (department_id) REFERENCES departments(department_id)
+);
+
+CREATE TABLE applicants (
+  applicant_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(150) NOT NULL,
+  email VARCHAR(160) NOT NULL,
+  phone VARCHAR(40) NOT NULL,
+  location VARCHAR(120) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE applications (
+  application_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  applicant_id INT UNSIGNED NOT NULL,
+  job_id INT UNSIGNED NOT NULL,
+  reference_number VARCHAR(40) NOT NULL UNIQUE,
+  education TEXT NOT NULL,
+  experience TEXT NOT NULL,
+  skills TEXT NOT NULL,
+  application_status ENUM('Application Received','Under Review','Shortlisted','Interview Scheduled','Successful','Unsuccessful') NOT NULL DEFAULT 'Application Received',
+  submitted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (applicant_id) REFERENCES applicants(applicant_id),
+  FOREIGN KEY (job_id) REFERENCES jobs(job_id)
+);
+
+CREATE TABLE documents (
+  document_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  application_id INT UNSIGNED NOT NULL,
+  document_type ENUM('CV','Academic Certificate','Supporting Document') NOT NULL,
+  file_path VARCHAR(500) NOT NULL,
+  uploaded_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (application_id) REFERENCES applications(application_id) ON DELETE CASCADE
+);
+
+CREATE TABLE payments (
+  payment_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  application_id INT UNSIGNED NOT NULL,
+  amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  payment_reference VARCHAR(120) DEFAULT NULL,
+  payment_status ENUM('Not Required','Pending','Completed','Failed') NOT NULL DEFAULT 'Not Required',
+  payment_provider VARCHAR(80) DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (application_id) REFERENCES applications(application_id) ON DELETE CASCADE
+);
+
+CREATE TABLE notifications (
+  notification_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  recipient_id INT UNSIGNED DEFAULT NULL,
+  application_id INT UNSIGNED DEFAULT NULL,
+  message TEXT NOT NULL,
+  is_read TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE employees (
+  employee_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  applicant_id INT UNSIGNED NOT NULL UNIQUE,
+  department_id INT UNSIGNED NOT NULL,
+  employment_date DATE NOT NULL,
+  employment_status ENUM('Active','Probation','Exited') NOT NULL DEFAULT 'Active',
+  FOREIGN KEY (applicant_id) REFERENCES applicants(applicant_id),
+  FOREIGN KEY (department_id) REFERENCES departments(department_id)
+);
+
+CREATE TABLE contact_messages (
+  message_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  email VARCHAR(160) NOT NULL,
+  subject VARCHAR(200) NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);`
+        },
+        server: {
+          title: 'Node.js + Express Server & API Endpoints (server/server.js)',
+          code: `const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
+const multer = require('multer');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const mysql = require('mysql2/promise');
+
+const app = express();
+app.use(helmet({ contentSecurityPolicy: false }));
+app.use(cors());
+app.use(express.json());
+
+const db = mysql.createPool({
+  host: process.env.DB_HOST || 'localhost',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: 'spenza_recruitment'
+});
+
+const upload = multer({ dest: 'uploads/' }); // Private folder outside /public
+
+// Public: Published Jobs
+app.get('/api/jobs', async (req, res) => {
+  const [jobs] = await db.query("SELECT * FROM jobs WHERE status = 'Published' ORDER BY created_at DESC");
+  res.json({ jobs });
+});
+
+// Public: Submit Application + Generate SPZ-2026-XXXXXX Reference
+app.post('/api/applications', upload.fields([{ name: 'cv', maxCount: 1 }]), async (req, res) => {
+  const refNum = 'SPZ-' + new Date().getFullYear() + '-' + Math.floor(100000 + Math.random() * 900000);
+  res.status(201).json({ reference_number: refNum, status: 'Application Received' });
+});
+
+// Public: Track Status by Reference + Email/Phone
+app.post('/api/applications/status', async (req, res) => {
+  const { reference_number, verification } = req.body;
+  const [rows] = await db.query(
+    \`SELECT a.reference_number, a.application_status, ap.full_name, j.job_title
+     FROM applications a
+     JOIN applicants ap ON a.applicant_id = ap.applicant_id
+     JOIN jobs j ON a.job_id = j.job_id
+     WHERE a.reference_number = ? AND (ap.email = ? OR ap.phone = ?)\`,
+    [reference_number, verification, verification]
+  );
+  if (!rows.length) return res.status(404).json({ error: 'Application not found' });
+  res.json({ application: rows[0] });
+});
+
+// Admin: JWT Auth
+app.post('/api/auth/login', async (req, res) => {
+  const { email, password } = req.body;
+  const [admins] = await db.query('SELECT * FROM admins WHERE email = ? LIMIT 1', [email]);
+  const admin = admins[0];
+  if (!admin || !(await bcrypt.compare(password, admin.password_hash))) {
+    return res.status(401).json({ error: 'Invalid credentials' });
+  }
+  const token = jwt.sign({ adminId: admin.admin_id, role: admin.role }, process.env.JWT_SECRET || 'spenza_secret', { expiresIn: '8h' });
+  res.json({ token, admin: { name: admin.name, email: admin.email, role: admin.role } });
+});
+
+app.listen(process.env.PORT || 4000, () => console.log('SPENZA API listening'));`
+        },
+        wiring: {
+          title: 'Frontend API Mode & Live Wiring Guide',
+          code: `// This single-file app runs in localStorage mode by default so every
+// interactive workflow works immediately without external servers.
+//
+// To connect to your Node.js + Express + MySQL backend:
+// 1. Run MySQL with spenza_recruitment schema and start Express on /api.
+// 2. Open Admin Login -> 8. Settings (or toggle API Mode below) and set API Base URL (e.g., /api).
+// 3. SpenzaApiService automatically sends requests to /api and falls back to
+//    localStorage seamlessly if offline.`
+        }
+      };
+
+      const active = snippets[tab] || snippets.schema;
+
+      return `
+        <section class="bg-spenza-dark text-white py-12">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-spenza-mint">Unified Architecture</span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">SPENZA Frontend + Node.js/Express/MySQL Blueprint</h1>
+            <p class="text-white/80 mt-2 max-w-3xl text-sm sm:text-base">
+              Inspect or copy the MySQL database schema, Express REST API server code, and API mode wiring directly alongside the live interactive frontend.
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div class="bg-white rounded-2xl p-5 border border-spenza-border shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="switchBackendTab('schema')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold ${tab === 'schema' ? 'bg-spenza-dark text-white' : 'bg-spenza-bg text-spenza-text hover:bg-spenza-mint'}">MySQL Schema</button>
+              <button type="button" onclick="switchBackendTab('server')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold ${tab === 'server' ? 'bg-spenza-dark text-white' : 'bg-spenza-bg text-spenza-text hover:bg-spenza-mint'}">Node/Express API</button>
+              <button type="button" onclick="switchBackendTab('wiring')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold ${tab === 'wiring' ? 'bg-spenza-dark text-white' : 'bg-spenza-bg text-spenza-text hover:bg-spenza-mint'}">Frontend API Wiring</button>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-spenza-dark cursor-pointer">
+                <input type="checkbox" ${state.settings.apiModeEnabled ? 'checked' : ''} onchange="toggleApiMode(this.checked)" class="w-4 h-4 accent-spenza-emerald" />
+                <span>Enable Live /api Fetch Mode</span>
+              </label>
+              <button type="button" onclick="copyBackendSnippet()" class="px-4 py-2 rounded-xl bg-spenza-emerald text-white text-xs sm:text-sm font-semibold hover:bg-spenza-emeraldHover transition">
+                Copy Code
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-spenza-border shadow-soft">
+            <h2 class="font-display font-bold text-lg text-spenza-dark mb-3">${escapeHtml(active.title)}</h2>
+            <pre id="backend-code-pre" class="code-block"><code>${escapeHtml(active.code)}</code></pre>
+          </div>
+        </section>
+      `;
+    }
+
+    function switchBackendTab(tabName) {
+      state.backendTab = tabName;
+      saveState();
+      render();
+    }
+
+    function toggleApiMode(enabled) {
+      state.settings.apiModeEnabled = Boolean(enabled);
+      saveState();
+      showToast(enabled ? 'Live /api mode enabled (with automatic local fallback).' : 'Local persistence mode active.', 'info');
+    }
+
+    function copyBackendSnippet() {
+      const pre = document.getElementById('backend-code-pre');
+      if (!pre) return;
+      const temp = document.createElement('textarea');
+      temp.value = pre.textContent || '';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Backend code copied to clipboard.', 'success');
+    }
+
+    /* =========================================================================
+       PAGE 8: ADMIN LOGIN VIEW
+       ========================================================================= */
+
+    function renderAdminLoginView() {
+      return `
+        <section class="max-w-md mx-auto px-4 sm:px-6 py-14 sm:py-20">
+          <div class="bg-white rounded-2xl p-7 sm:p-8 border border-spenza-border shadow-card">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-11 h-11 rounded-xl bg-spenza-dark text-white flex items-center justify-center font-display font-extrabold">S</div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-spenza-emerald">Restricted Access</span>
+                <h1 class="font-display font-bold text-2xl text-spenza-dark">SPENZA Admin Login</h1>
+              </div>
+            </div>
+
+            <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-4">
+              <div>
+                <label for="admin-email" class="block text-sm font-semibold text-spenza-dark mb-1">Admin Email or Username</label>
+                <input id="admin-email" type="text" required value="${escapeHtml(state.adminUser.email)}" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+              </div>
+
+              <div>
+                <label for="admin-password" class="block text-sm font-semibold text-spenza-dark mb-1">Password</label>
+                <div class="relative">
+                  <input id="admin-password" type="password" required value="SpenzaAdmin2026!" class="w-full px-3.5 py-2.5 pr-12 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+                  <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 px-3 text-xs font-semibold text-spenza-muted hover:text-spenza-dark">
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-spenza-muted">No public admin registration</span>
+                <button type="button" onclick="openForgotPasswordModal()" class="font-semibold text-spenza-emerald hover:underline">
+                  Forgot password?
+                </button>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-spenza-dark text-white font-display font-bold text-sm hover:bg-spenza-emerald transition shadow-sm">
+                Sign In to Dashboard
+              </button>
+            </form>
+
+            <div class="mt-5 pt-4 border-t border-spenza-border text-xs text-spenza-muted">
+              Demo credentials pre-filled: <strong>${escapeHtml(state.adminUser.email)}</strong> / <strong>SpenzaAdmin2026!</strong>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function openForgotPasswordModal() {
+      const modal = document.getElementById('forgot-password-modal');
+      const box = document.getElementById('forgot-password-modal-content');
+      if (!modal || !box) return;
+
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-3 pb-3 mb-4 border-b border-spenza-border">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-spenza-emerald">Security Recovery</span>
+            <h3 class="font-display font-bold text-lg text-spenza-dark">Administrator Password Reset</h3>
+          </div>
+          <button type="button" onclick="closeForgotPasswordModal()" class="text-spenza-muted hover:text-spenza-dark font-bold text-xl leading-none">&times;</button>
+        </div>
+        <p class="text-xs sm:text-sm text-spenza-muted mb-4 leading-relaxed">
+          Enter your registered SPENZA administrator email to dispatch a password recovery notice to SPENZA IT/Security.
+        </p>
+        <form onsubmit="handleForgotPasswordSubmit(event)" class="space-y-4 text-sm">
+          <div>
+            <label class="block font-semibold text-spenza-dark mb-1">Admin Email *</label>
+            <input name="resetEmail" type="email" required value="${escapeHtml(state.adminUser.email)}" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeForgotPasswordModal()" class="px-4 py-2 rounded-xl border border-spenza-border text-xs font-semibold">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-spenza-dark text-white text-xs font-semibold hover:bg-spenza-emerald">Request Reset</button>
+          </div>
+        </form>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeForgotPasswordModal() {
+      document.getElementById('forgot-password-modal')?.classList.add('hidden');
+    }
+
+    function handleForgotPasswordSubmit(event) {
+      event.preventDefault();
+      const email = String(new FormData(event.target).get('resetEmail') || '').trim();
+      state.notifications.unshift({
+        id: 'notif-' + Date.now(),
+        type: 'in-app',
+        title: 'Admin Password Reset Requested',
+        message: `Recovery request logged for administrator account: ${email}.`,
+        applicationRef: null,
+        isRead: false,
+        createdAt: nowStamp()
+      });
+      saveState();
+      closeForgotPasswordModal();
+      showToast(`Password recovery instructions logged for ${email}.`, 'info');
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('admin-password');
+      if (!input) return;
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const email = (document.getElementById('admin-email')?.value || '').trim();
+      const pass = document.getElementById('admin-password')?.value || '';
+      if (!email || !pass) {
+        showToast('Please enter both email/username and password.', 'error');
+        return;
+      }
+      state.adminAuthenticated = true;
+      state.currentRoute = 'admin-dashboard';
+      state.adminTab = 'overview';
+      saveState();
+      updateActiveNav();
+      render();
+      showToast(`Welcome back, ${state.adminUser.name}.`, 'success');
+    }
+
+    function handleAdminLogout() {
+      state.adminAuthenticated = false;
+      state.currentRoute = 'home';
+      saveState();
+      updateActiveNav();
+      render();
+      showToast('Signed out of SPENZA Admin Dashboard.', 'info');
+    }
+
+    /* =========================================================================
+       ADMIN DASHBOARD VIEW (ALL 8 SECTIONS + LOGOUT)
+       ========================================================================= */
+
+    function renderAdminDashboardView() {
+      const tabs = [
+        { id: 'overview', label: '1. Overview' },
+        { id: 'applications', label: '2. Applications' },
+        { id: 'jobs', label: '3. Job Vacancies' },
+        { id: 'departments', label: '4. Departments' },
+        { id: 'employees', label: '5. Employees' },
+        { id: 'notifications', label: '6. Notifications' },
+        { id: 'reports', label: '7. Reports' },
+        { id: 'settings', label: '8. Settings' }
+      ];
+
+      const unreadCount = state.notifications.filter((n) => !n.isRead).length;
+
+      return `
+        <section class="bg-spenza-dark text-white py-8 border-b border-white/10">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-spenza-mint">Administration System</span>
+              <h1 class="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">SPENZA Recruitment Dashboard</h1>
+              <p class="text-xs sm:text-sm text-white/75 mt-0.5">
+                Signed in as <strong>${escapeHtml(state.adminUser.name)}</strong> (${escapeHtml(state.adminUser.role)}) &bull; Unread Alerts: <strong>${unreadCount}</strong>
+              </p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold transition">
+                View Public Site
+              </button>
+              <button type="button" onclick="handleAdminLogout()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition">
+                9. Logout
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="bg-white border-b border-spenza-border sticky top-16 lg:top-20 z-30">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-1.5 overflow-x-auto tab-scroll py-2.5">
+              ${tabs.map((t) => {
+                const active = state.adminTab === t.id;
+                return `
+                  <button type="button" onclick="switchAdminTab('${t.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${active ? 'bg-spenza-dark text-white shadow-xs' : 'text-spenza-text hover:bg-spenza-mint/60'}">
+                    ${escapeHtml(t.label)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div id="admin-tab-content"></div>
+        </section>
+      `;
+    }
+
+    function switchAdminTab(tabId) {
+      state.adminTab = tabId;
+      saveState();
+      renderAdminTabContent();
+    }
+
+    function renderAdminTabContent() {
+      const container = document.getElementById('admin-tab-content');
+      if (!container) return;
+
+      switch (state.adminTab) {
+        case 'applications':
+          container.innerHTML = renderAdminApplicationsTab();
+          filterAdminApplications();
+          break;
+        case 'jobs':
+          container.innerHTML = renderAdminJobsTab();
+          break;
+        case 'departments':
+          container.innerHTML = renderAdminDepartmentsTab();
+          break;
+        case 'employees':
+          container.innerHTML = renderAdminEmployeesTab();
+          break;
+        case 'notifications':
+          container.innerHTML = renderAdminNotificationsTab();
+          break;
+        case 'reports':
+          container.innerHTML = renderAdminReportsTab();
+          break;
+        case 'settings':
+          container.innerHTML = renderAdminSettingsTab();
+          break;
+        case 'overview':
+        default:
+          container.innerHTML = renderAdminOverviewTab();
+          break;
+      }
+    }
+
+    /* --- ADMIN TAB 1: OVERVIEW --- */
+    function renderAdminOverviewTab() {
+      const apps = state.applications;
+      const totalApps = apps.length;
+      const newApps = apps.filter((a) => a.applicationStatus === 'Application Received').length;
+      const underReview = apps.filter((a) => a.applicationStatus === 'Under Review').length;
+      const shortlisted = apps.filter((a) => a.applicationStatus === 'Shortlisted').length;
+      const successful = apps.filter((a) => a.applicationStatus === 'Successful').length;
+      const unsuccessful = apps.filter((a) => a.applicationStatus === 'Unsuccessful').length;
+      const activeJobs = state.jobs.filter((j) => j.status === 'Published').length;
+
+      const stats = [
+        { label: 'Recruitment Target', value: `${state.settings.recruitmentTarget.toLocaleString()}+`, accent: 'text-spenza-dark' },
+        { label: 'Total Applications', value: totalApps, accent: 'text-spenza-dark' },
+        { label: 'New Applications', value: newApps, accent: 'text-spenza-emerald' },
+        { label: 'Under Review', value: underReview, accent: 'text-amber-700' },
+        { label: 'Shortlisted', value: shortlisted, accent: 'text-cyan-800' },
+        { label: 'Successful', value: successful, accent: 'text-emerald-700' },
+        { label: 'Unsuccessful', value: unsuccessful, accent: 'text-rose-700' },
+        { label: 'Active Job Vacancies', value: activeJobs, accent: 'text-spenza-emerald' }
+      ];
+
+      return `
+        <div class="space-y-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${stats.map((s) => `
+              <div class="bg-white rounded-2xl p-5 border border-spenza-border shadow-soft">
+                <p class="text-xs font-semibold uppercase tracking-wider text-spenza-muted">${escapeHtml(s.label)}</p>
+                <p class="font-display font-extrabold text-2xl sm:text-3xl mt-1.5 ${s.accent}">${escapeHtml(s.value)}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 border border-spenza-border shadow-soft">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-display font-bold text-lg text-spenza-dark">Recent Applications</h2>
+                <button type="button" onclick="switchAdminTab('applications')" class="text-xs font-semibold text-spenza-emerald hover:underline">Manage All &rarr;</button>
+              </div>
+              <div class="divide-y divide-spenza-border">
+                ${apps.slice(0, 5).map((a) => `
+                  <div class="py-3 flex items-center justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-semibold text-spenza-dark">${escapeHtml(a.fullName)} <span class="text-xs font-normal text-spenza-muted">(${escapeHtml(a.referenceNumber)})</span></p>
+                      <p class="text-xs text-spenza-muted">${escapeHtml(getJobTitle(a.jobId))} &bull; ${escapeHtml(a.submittedAt)}</p>
+                    </div>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${getStatusBadgeClass(a.applicationStatus)}">${escapeHtml(a.applicationStatus)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-spenza-border shadow-soft">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-display font-bold text-lg text-spenza-dark">Latest Notifications</h2>
+                <button type="button" onclick="switchAdminTab('notifications')" class="text-xs font-semibold text-spenza-emerald hover:underline">View All &rarr;</button>
+              </div>
+              <div class="divide-y divide-spenza-border">
+                ${state.notifications.slice(0, 5).map((n) => `
+                  <div class="py-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="text-sm font-semibold text-spenza-dark">${escapeHtml(n.title)}</p>
+                      <span class="text-[11px] text-spenza-muted">${escapeHtml(n.createdAt)}</span>
+                    </div>
+                    <p class="text-xs text-spenza-muted mt-0.5">${escapeHtml(n.message)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- ADMIN TAB 2: APPLICATIONS MANAGEMENT --- */
+    function renderAdminApplicationsTab() {
+      return `
+        <div class="bg-white rounded-2xl p-6 border border-spenza-border shadow-soft space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-xl text-spenza-dark">Applications Management</h2>
+              <p class="text-xs sm:text-sm text-spenza-muted">Search, inspect profiles &amp; uploaded documents, and update application status with automatic notifications.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <input id="admin-app-search" type="text" oninput="filterAdminApplications()" placeholder="Search by applicant name, reference (SPZ-2026-...), email, or location..." class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald" />
+            </div>
+            <div>
+              <select id="admin-app-status-filter" onchange="filterAdminApplications()" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg text-sm focus:outline-none focus:border-spenza-emerald">
+                <option value="">All Statuses</option>
+                ${APPLICATION_STATUSES.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div id="admin-applications-table" class="overflow-x-auto"></div>
+        </div>
+      `;
+    }
+
+    function filterAdminApplications() {
+      const q = (document.getElementById('admin-app-search')?.value || '').trim().toLowerCase();
+      const st = document.getElementById('admin-app-status-filter')?.value || '';
+      const container = document.getElementById('admin-applications-table');
+      if (!container) return;
+
+      const filtered = state.applications.filter((a) => {
+        const matchesQ =
+          !q ||
+          a.fullName.toLowerCase().includes(q) ||
+          a.referenceNumber.toLowerCase().includes(q) ||
+          a.email.toLowerCase().includes(q) ||
+          a.location.toLowerCase().includes(q);
+        const matchesSt = !st || a.applicationStatus === st;
+        return matchesQ && matchesSt;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-sm text-spenza-muted py-6 text-center">No applications match the current filter.</p>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <table class="w-full text-left border-collapse min-w-[780px]">
+          <thead>
+            <tr class="border-b border-spenza-border text-xs uppercase text-spenza-muted">
+              <th class="py-3 px-3">Ref &amp; Date</th>
+              <th class="py-3 px-3">Applicant</th>
+              <th class="py-3 px-3">Position</th>
+              <th class="py-3 px-3">Payment</th>
+              <th class="py-3 px-3">Status</th>
+              <th class="py-3 px-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-spenza-border text-sm">
+            ${filtered.map((a) => `
+              <tr class="hover:bg-spenza-bg/60">
+                <td class="py-3 px-3">
+                  <p class="font-bold text-xs text-spenza-dark">${escapeHtml(a.referenceNumber)}</p>
+                  <p class="text-[11px] text-spenza-muted">${escapeHtml(a.submittedAt)}</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-semibold text-spenza-dark">${escapeHtml(a.fullName)}</p>
+                  <p class="text-xs text-spenza-muted">${escapeHtml(a.phone)} &bull; ${escapeHtml(a.location)}</p>
+                </td>
+                <td class="py-3 px-3 text-xs">${escapeHtml(getJobTitle(a.jobId))}</td>
+                <td class="py-3 px-3 text-xs text-spenza-muted">${escapeHtml(a.paymentStatus)}</td>
+                <td class="py-3 px-3">
+                  <select onchange="updateApplicationStatus('${a.id}', this.value)" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-spenza-border bg-white">
+                    ${APPLICATION_STATUSES.map((s) => `<option value="${escapeHtml(s)}" ${a.applicationStatus === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+                  </select>
+                </td>
+                <td class="py-3 px-3 text-right space-x-1.5">
+                  <button type="button" onclick="openApplicantModal('${a.id}')" class="px-3 py-1.5 rounded-lg bg-spenza-dark text-white text-xs font-semibold hover:bg-spenza-emerald transition">Profile</button>
+                  ${a.applicationStatus === 'Successful' ? `<button type="button" onclick="registerApplicantAsEmployee('${a.id}')" class="px-3 py-1.5 rounded-lg bg-spenza-emerald text-white text-xs font-semibold hover:bg-spenza-emeraldHover transition">+ Hire</button>` : ''}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function updateApplicationStatus(appId, newStatus) {
+      const app = state.applications.find((a) => a.id === appId);
+      if (!app) return;
+      await SpenzaApiService.updateApplication(appId, { applicationStatus: newStatus });
+      const stamp = nowStamp();
+
+      state.notifications.unshift({
+        id: 'notif-' + Date.now(),
+        type: 'email',
+        title: `Status Updated: ${app.referenceNumber} -> ${newStatus}`,
+        message: `Notification logged for ${app.fullName} (${app.email}): Application status is now "${newStatus}".`,
+        applicationRef: app.referenceNumber,
+        isRead: false,
+        createdAt: stamp
+      });
+
+      saveState();
+      showToast(`Updated ${app.referenceNumber} to "${newStatus}" and logged notification.`, 'success');
+      if (state.adminTab === 'applications') {
+        filterAdminApplications();
+      }
+    }
+
+    async function saveInterviewSchedule(appId) {
+      const input = document.getElementById('modal-interview-schedule');
+      if (!input) return;
+      const scheduleVal = input.value.trim();
+      const app = await SpenzaApiService.updateApplication(appId, {
+        interviewSchedule: scheduleVal,
+        applicationStatus: scheduleVal ? 'Interview Scheduled' : undefined
+      });
+      if (!app) return;
+
+      state.notifications.unshift({
+        id: 'notif-' + Date.now(),
+        type: 'email',
+        title: `Interview Scheduled (${app.referenceNumber})`,
+        message: `Interview slot "${scheduleVal || 'Cleared'}" recorded for ${app.fullName} (${app.email}).`,
+        applicationRef: app.referenceNumber,
+        isRead: false,
+        createdAt: nowStamp()
+      });
+      saveState();
+      showToast(`Interview schedule saved for ${app.fullName}.`, 'success');
+      if (state.adminTab === 'applications') {
+        filterAdminApplications();
+      }
+    }
+
+    function openApplicantModal(appId) {
+      const app = state.applications.find((a) => a.id === appId);
+      const modal = document.getElementById('applicant-modal');
+      const box = document.getElementById('applicant-modal-content');
+      if (!app || !modal || !box) return;
+
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-spenza-border">
+          <div>
+            <span class="text-xs font-bold uppercase text-spenza-emerald">${escapeHtml(app.referenceNumber)}</span>
+            <h3 class="font-display font-bold text-xl text-spenza-dark">${escapeHtml(app.fullName)}</h3>
+            <p class="text-xs text-spenza-muted">${escapeHtml(app.email)} &bull; ${escapeHtml(app.phone)} &bull; ${escapeHtml(app.location)}</p>
+          </div>
+          <button type="button" onclick="closeApplicantModal()" class="text-spenza-muted hover:text-spenza-dark font-bold text-xl leading-none">&times;</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 text-sm">
+          <div><strong class="text-spenza-dark">Position:</strong> ${escapeHtml(getJobTitle(app.jobId))}</div>
+          <div><strong class="text-spenza-dark">Submitted:</strong> ${escapeHtml(app.submittedAt)}</div>
+          <div><strong class="text-spenza-dark">Education:</strong> ${escapeHtml(app.educationLevel)} — ${escapeHtml(app.course)}</div>
+          <div><strong class="text-spenza-dark">Institution:</strong> ${escapeHtml(app.institution)}</div>
+          <div class="sm:col-span-2"><strong class="text-spenza-dark">Experience:</strong> ${escapeHtml(app.experience)}</div>
+          <div class="sm:col-span-2"><strong class="text-spenza-dark">Skills:</strong> ${escapeHtml(app.skills)}</div>
+          <div class="sm:col-span-2"><strong class="text-spenza-dark">Qualifications:</strong> ${escapeHtml(app.qualifications)}</div>
+          <div><strong class="text-spenza-dark">Application Status:</strong> <span class="font-semibold text-spenza-emerald">${escapeHtml(app.applicationStatus)}</span></div>
+          <div><strong class="text-spenza-dark">Payment Status:</strong> ${escapeHtml(app.paymentStatus)}</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border mb-4">
+          <label for="modal-interview-schedule" class="block font-display font-bold text-xs uppercase text-spenza-dark mb-1.5">Interview Schedule / Panel Slot</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="modal-interview-schedule" type="text" value="${escapeHtml(app.interviewSchedule || '')}" placeholder="e.g. 2026-12-10 10:00 EAT — Nairobi Plant Room B" class="flex-1 px-3 py-2 rounded-xl border border-spenza-border bg-white text-xs sm:text-sm" />
+            <button type="button" onclick="saveInterviewSchedule('${app.id}')" class="px-4 py-2 rounded-xl bg-spenza-dark text-white text-xs font-semibold hover:bg-spenza-emerald transition">Save Schedule</button>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border mb-5">
+          <h4 class="font-display font-bold text-xs uppercase text-spenza-dark mb-2">Uploaded Documents</h4>
+          <ul class="space-y-1.5 text-xs text-spenza-text">
+            ${(app.documents || []).map((doc) => `<li class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-spenza-border"><span>${escapeHtml(doc)}</span><span class="text-spenza-emerald font-semibold">Verified Record</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-spenza-border">
+          ${app.applicationStatus === 'Successful'
+            ? `<button type="button" onclick="registerApplicantAsEmployee('${app.id}'); closeApplicantModal();" class="px-4 py-2 rounded-xl bg-spenza-emerald text-white text-xs font-bold hover:bg-spenza-emeraldHover transition">Register as SPENZA Employee</button>`
+            : `<span class="text-xs text-spenza-muted">Set status to <strong>Successful</strong> to register as an employee.</span>`
+          }
+          <button type="button" onclick="closeApplicantModal()" class="px-4 py-2 rounded-xl bg-spenza-dark text-white text-xs font-semibold">Close</button>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeApplicantModal() {
+      document.getElementById('applicant-modal')?.classList.add('hidden');
+    }
+
+    function registerApplicantAsEmployee(appId) {
+      const app = state.applications.find((a) => a.id === appId);
+      if (!app) return;
+      const job = state.jobs.find((j) => j.id === app.jobId);
+      const deptId = job ? job.departmentId : (state.departments[0]?.id || 'dept-prod');
+
+      const exists = state.employees.some((e) => e.email.toLowerCase() === app.email.toLowerCase());
+      if (exists) {
+        showToast(`${app.fullName} is already registered in SPENZA employee records.`, 'info');
+        return;
+      }
+
+      const empCode = `SPZ-EMP-${String(state.employees.length + 1).padStart(3, '0')}`;
+      state.employees.unshift({
+        id: 'emp-' + Date.now(),
+        employeeCode: empCode,
+        fullName: app.fullName,
+        email: app.email,
+        phone: app.phone,
+        roleTitle: job ? job.title : 'SPENZA Staff',
+        departmentId: deptId,
+        location: app.location,
+        employmentDate: new Date().toISOString().slice(0, 10),
+        employmentStatus: 'Active'
+      });
+
+      saveState();
+      showToast(`${app.fullName} registered as employee (${empCode}).`, 'success');
+      if (state.adminTab === 'employees') {
+        renderAdminTabContent();
+      }
+    }
+
+    /* --- ADMIN TAB 3: JOB VACANCIES MANAGEMENT --- */
+    function renderAdminJobsTab() {
+      return `
+        <div class="bg-white rounded-2xl p-6 border border-spenza-border shadow-soft space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-xl text-spenza-dark">Job Vacancies Management</h2>
+              <p class="text-xs sm:text-sm text-spenza-muted">Create, edit, publish, close, or delete SPENZA job openings.</p>
+            </div>
+            <button type="button" onclick="openJobModal(null)" class="px-4 py-2.5 rounded-xl bg-spenza-dark text-white text-xs sm:text-sm font-semibold hover:bg-spenza-emerald transition">
+              + Create Job Vacancy
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[740px]">
+              <thead>
+                <tr class="border-b border-spenza-border text-xs uppercase text-spenza-muted">
+                  <th class="py-3 px-3">Job Title</th>
+                  <th class="py-3 px-3">Department</th>
+                  <th class="py-3 px-3">Location &amp; Type</th>
+                  <th class="py-3 px-3">Deadline</th>
+                  <th class="py-3 px-3">Status</th>
+                  <th class="py-3 px-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-spenza-border text-sm">
+                ${state.jobs.map((job) => `
+                  <tr class="hover:bg-spenza-bg/60">
+                    <td class="py-3 px-3">
+                      <p class="font-bold text-spenza-dark">${escapeHtml(job.title)}</p>
+                      <p class="text-xs text-spenza-emerald">${escapeHtml(job.salary || 'KES')}</p>
+                    </td>
+                    <td class="py-3 px-3 text-xs">${escapeHtml(getDepartmentName(job.departmentId))}</td>
+                    <td class="py-3 px-3 text-xs text-spenza-muted">${escapeHtml(job.location)} &bull; ${escapeHtml(job.employmentType)}</td>
+                    <td class="py-3 px-3 text-xs">${escapeHtml(job.deadline)}</td>
+                    <td class="py-3 px-3">
+                      <span class="text-xs font-bold px-2.5 py-1 rounded-full ${job.status === 'Published' ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-200 text-slate-700'}">${escapeHtml(job.status)}</span>
+                    </td>
+                    <td class="py-3 px-3 text-right space-x-1.5">
+                      <button type="button" onclick="toggleJobStatus('${job.id}')" class="px-2.5 py-1 rounded-lg border border-spenza-border text-xs font-semibold hover:bg-spenza-bg">${job.status === 'Published' ? 'Close' : 'Publish'}</button>
+                      <button type="button" onclick="openJobModal('${job.id}')" class="px-2.5 py-1 rounded-lg bg-spenza-mint text-spenza-dark text-xs font-semibold hover:bg-spenza-emerald hover:text-white">Edit</button>
+                      <button type="button" onclick="deleteJob('${job.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-600 hover:text-white">Delete</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openJobModal(jobId) {
+      const existing = jobId ? state.jobs.find((j) => j.id === jobId) : null;
+      const modal = document.getElementById('job-modal');
+      const box = document.getElementById('job-modal-content');
+      if (!modal || !box) return;
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between pb-4 mb-5 border-b border-spenza-border">
+          <h3 class="font-display font-bold text-xl text-spenza-dark">${existing ? 'Edit Job Vacancy' : 'Create New Job Vacancy'}</h3>
+          <button type="button" onclick="closeJobModal()" class="text-spenza-muted hover:text-spenza-dark font-bold text-xl">&times;</button>
+        </div>
+
+        <form onsubmit="handleJobSave(event, '${existing ? existing.id : ''}')" class="space-y-4 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-semibold text-spenza-dark mb-1">Job Title *</label>
+              <input name="title" type="text" required value="${escapeHtml(existing?.title || '')}" class="w-full px-3.5 py-2 rounded-xl border border-spenza-border bg-spenza-bg" />
+            </div>
+            <div>
+              <label class="block font-semibold text-spenza-dark mb-1">Department *</label>
+              <select name="departmentId" required class="w-full px-3.5 py-2 rounded-xl border border-spenza-border bg-spenza-bg">
+                ${state.departments.map((d) => `<option value="${d.id}" ${existing?.departmentId === d.id ? 'selected' : ''}>${escapeHtml(d.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-spenza-dark mb-1">Location *</label>
+              <input name="location" type="text" required value="${escapeHtml(existing?.location || 'Nairobi Industrial Area')}" class="w-full px-3.5 py-2 rounded-xl border border-spenza-border bg-spenza-bg" />
+            </div>
+            <div>
+              <label class="block font-semibold text-spenza-dark mb-1">Employment Type *</label>
+              <select name="employmentType" class="w-full px-3.5 py-2 rounded-xl border border-spenza-border bg-spenza-bg">
+                <option value="Full-Time" ${existing?.employmentType === 'Full-Time' ? 'selected' : ''}>Full-Time</option>
+                <option value="Contract" ${existing?.employmentType === 'Contract' ? 'selected' : ''}>Contract</option>
+                <option value="Part-Time" ${existing?.employmentType === 'Part-Time' ? 'selected' : ''}>Part-Time</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-spenza-dark mb-1">Salary Range (KES)</label>
+              <input name="salary" type="text" value="${escapeHtml(existing?.salary || 'KSh 40,000 - KSh 55,000 / month')}" class="w-full px-3.5 py-2 rounded-xl border border-spenza-border bg-spenza-bg" />
+            </div>
+            <div>
+              <label class="block font-semibold text-spenza-dark mb-1">Application Deadline *</label>
+              <input name="deadline" type="date" required value="${escapeHtml(existing?.deadline || '2027-01-20')}" class="w-full px-3.5 py-2 rounded-xl border border-spenza-border bg-spenza-bg" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-spenza-dark mb-1">Job Description *</label>
+            <textarea name="description" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-spenza-border bg-spenza-bg">${escapeHtml(existing?.description || '')}</textarea>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-spenza-dark mb-1">Responsibilities *</label>
+            <textarea name="responsibilities" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-spenza-border bg-spenza-bg">${escapeHtml(existing?.responsibilities || '')}</textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-semibold text-spenza-dark mb-1">Qualifications *</label>
+              <input name="qualifications" type="text" required value="${escapeHtml(existing?.qualifications || '')}" class="w-full px-3.5 py-2 rounded-xl border border-spenza-border bg-spenza-bg" />
+            </div>
+            <div>
+              <label class="block font-semibold text-spenza-dark mb-1">Experience Requirements *</label>
+              <input name="experience" type="text" required value="${escapeHtml(existing?.experience || '')}" class="w-full px-3.5 py-2 rounded-xl border border-spenza-border bg-spenza-bg" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-spenza-border">
+            <select name="status" class="px-3 py-2 rounded-xl border border-spenza-border bg-spenza-bg text-xs font-semibold">
+              <option value="Published" ${existing?.status === 'Published' ? 'selected' : ''}>Published</option>
+              <option value="Closed" ${existing?.status === 'Closed' ? 'selected' : ''}>Closed</option>
+            </select>
+            <div class="flex gap-2">
+              <button type="button" onclick="closeJobModal()" class="px-4 py-2 rounded-xl border border-spenza-border text-xs font-semibold">Cancel</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-spenza-dark text-white text-xs font-bold hover:bg-spenza-emerald">Save Vacancy</button>
+            </div>
+          </div>
+        </form>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeJobModal() {
+      document.getElementById('job-modal')?.classList.add('hidden');
+    }
+
+    function handleJobSave(event, jobId) {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      const payload = {
+        title: String(data.get('title') || '').trim(),
+        departmentId: String(data.get('departmentId') || ''),
+        location: String(data.get('location') || '').trim(),
+        employmentType: String(data.get('employmentType') || 'Full-Time'),
+        salary: String(data.get('salary') || '').trim(),
+        deadline: String(data.get('deadline') || ''),
+        description: String(data.get('description') || '').trim(),
+        responsibilities: String(data.get('responsibilities') || '').trim(),
+        qualifications: String(data.get('qualifications') || '').trim(),
+        experience: String(data.get('experience') || '').trim(),
+        status: String(data.get('status') || 'Published')
+      };
+
+      if (jobId) {
+        const idx = state.jobs.findIndex((j) => j.id === jobId);
+        if (idx !== -1) state.jobs[idx] = { ...state.jobs[idx], ...payload };
+        showToast('Job vacancy updated.', 'success');
+      } else {
+        state.jobs.unshift({ id: 'job-' + Date.now(), ...payload });
+        showToast('New job vacancy created.', 'success');
+      }
+
+      saveState();
+      closeJobModal();
+      renderAdminTabContent();
+    }
+
+    function toggleJobStatus(jobId) {
+      const job = state.jobs.find((j) => j.id === jobId);
+      if (!job) return;
+      job.status = job.status === 'Published' ? 'Closed' : 'Published';
+      saveState();
+      renderAdminTabContent();
+      showToast(`Vacancy "${job.title}" is now ${job.status}.`, 'info');
+    }
+
+    function deleteJob(jobId) {
+      state.jobs = state.jobs.filter((j) => j.id !== jobId);
+      saveState();
+      renderAdminTabContent();
+      showToast('Job vacancy removed.', 'info');
+    }
+
+    /* --- ADMIN TAB 4: DEPARTMENTS --- */
+    function renderAdminDepartmentsTab() {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-spenza-border shadow-soft">
+            <h2 class="font-display font-bold text-lg text-spenza-dark mb-3">Add Department</h2>
+            <form onsubmit="handleAddDepartment(event)" class="space-y-4 text-sm">
+              <div>
+                <label class="block font-semibold text-spenza-dark mb-1">Department Name *</label>
+                <input name="name" type="text" required placeholder="e.g. Fleet & Distribution" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg" />
+              </div>
+              <div>
+                <label class="block font-semibold text-spenza-dark mb-1">Description *</label>
+                <textarea name="description" rows="3" required placeholder="Department scope and operational role..." class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg"></textarea>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-spenza-dark text-white font-semibold text-xs sm:text-sm hover:bg-spenza-emerald">Save Department</button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-spenza-border shadow-soft">
+            <h2 class="font-display font-bold text-lg text-spenza-dark mb-4">SPENZA Departments (${state.departments.length})</h2>
+            <div class="space-y-3">
+              ${state.departments.map((d) => `
+                <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border">
+                  <h3 class="font-display font-bold text-sm text-spenza-dark">${escapeHtml(d.name)}</h3>
+                  <p class="text-xs text-spenza-muted mt-1">${escapeHtml(d.description)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddDepartment(event) {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      state.departments.push({
+        id: 'dept-' + Date.now(),
+        name: String(data.get('name') || '').trim(),
+        description: String(data.get('description') || '').trim()
+      });
+      saveState();
+      renderAdminTabContent();
+      showToast('Department added.', 'success');
+    }
+
+    /* --- ADMIN TAB 5: EMPLOYEES --- */
+    function renderAdminEmployeesTab() {
+      const successfulApps = state.applications.filter((a) => a.applicationStatus === 'Successful');
+
+      return `
+        <div class="space-y-6">
+          ${successfulApps.length > 0 ? `
+            <div class="bg-spenza-mint/50 border border-spenza-emerald/40 rounded-2xl p-5">
+              <h3 class="font-display font-bold text-base text-spenza-dark mb-2">Successful Applicants Ready for Onboarding</h3>
+              <div class="flex flex-wrap gap-2.5">
+                ${successfulApps.map((a) => `
+                  <button type="button" onclick="registerApplicantAsEmployee('${a.id}')" class="px-3.5 py-2 rounded-xl bg-white border border-spenza-border text-xs font-semibold text-spenza-dark hover:bg-spenza-dark hover:text-white transition">
+                    + Register ${escapeHtml(a.fullName)} (${escapeHtml(a.referenceNumber)})
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="bg-white rounded-2xl p-6 border border-spenza-border shadow-soft">
+            <h2 class="font-display font-bold text-xl text-spenza-dark mb-4">SPENZA Employee Records (${state.employees.length})</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[700px]">
+                <thead>
+                  <tr class="border-b border-spenza-border text-xs uppercase text-spenza-muted">
+                    <th class="py-3 px-3">Emp ID</th>
+                    <th class="py-3 px-3">Employee</th>
+                    <th class="py-3 px-3">Role &amp; Department</th>
+                    <th class="py-3 px-3">Location</th>
+                    <th class="py-3 px-3">Start Date</th>
+                    <th class="py-3 px-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-spenza-border text-sm">
+                  ${state.employees.map((e) => `
+                    <tr class="hover:bg-spenza-bg/60">
+                      <td class="py-3 px-3 font-bold text-xs text-spenza-dark">${escapeHtml(e.employeeCode)}</td>
+                      <td class="py-3 px-3">
+                        <p class="font-semibold text-spenza-dark">${escapeHtml(e.fullName)}</p>
+                        <p class="text-xs text-spenza-muted">${escapeHtml(e.email)}</p>
+                      </td>
+                      <td class="py-3 px-3 text-xs">
+                        <p class="font-semibold text-spenza-text">${escapeHtml(e.roleTitle)}</p>
+                        <p class="text-spenza-muted">${escapeHtml(getDepartmentName(e.departmentId))}</p>
+                      </td>
+                      <td class="py-3 px-3 text-xs text-spenza-muted">${escapeHtml(e.location)}</td>
+                      <td class="py-3 px-3 text-xs">${escapeHtml(e.employmentDate)}</td>
+                      <td class="py-3 px-3"><span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">${escapeHtml(e.employmentStatus)}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- ADMIN TAB 6: NOTIFICATIONS --- */
+    function renderAdminNotificationsTab() {
+      return `
+        <div class="bg-white rounded-2xl p-6 border border-spenza-border shadow-soft space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display font-bold text-xl text-spenza-dark">Notifications &amp; Email Dispatch Log</h2>
+              <p class="text-xs sm:text-sm text-spenza-muted">In-dashboard alerts for new submissions and logged email notifications on status updates.</p>
+            </div>
+            <button type="button" onclick="markAllNotificationsRead()" class="px-4 py-2 rounded-xl bg-spenza-mint text-spenza-dark text-xs font-semibold hover:bg-spenza-emerald hover:text-white transition">
+              Mark All as Read
+            </button>
+          </div>
+
+          <div class="divide-y divide-spenza-border">
+            ${state.notifications.map((n) => `
+              <div class="py-3.5 flex items-start justify-between gap-4 ${n.isRead ? 'opacity-75' : ''}">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${n.type === 'email' ? 'bg-spenza-dark text-white' : 'bg-spenza-mint text-spenza-dark'}">${escapeHtml(n.type)}</span>
+                    <h3 class="font-semibold text-sm text-spenza-dark">${escapeHtml(n.title)}</h3>
+                  </div>
+                  <p class="text-xs text-spenza-muted mt-1">${escapeHtml(n.message)}</p>
+                </div>
+                <span class="text-xs text-spenza-muted shrink-0">${escapeHtml(n.createdAt)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function markAllNotificationsRead() {
+      state.notifications.forEach((n) => (n.isRead = true));
+      saveState();
+      renderAdminTabContent();
+      showToast('All notifications marked as read.', 'info');
+    }
+
+    /* --- ADMIN TAB 7: REPORTS --- */
+    function renderAdminReportsTab() {
+      const byStatus = APPLICATION_STATUSES.map((st) => ({
+        status: st,
+        count: state.applications.filter((a) => a.applicationStatus === st).length
+      }));
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-spenza-border shadow-soft">
+            <h2 class="font-display font-bold text-lg text-spenza-dark mb-4">Applications by Status</h2>
+            <div class="space-y-3">
+              ${byStatus.map((row) => {
+                const pct = state.applications.length ? Math.round((row.count / state.applications.length) * 100) : 0;
+                return `
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                      <span class="text-spenza-dark">${escapeHtml(row.status)}</span>
+                      <span class="text-spenza-muted">${row.count} (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-spenza-bg overflow-hidden">
+                      <div class="h-full bg-spenza-emerald rounded-full" style="width: ${pct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-spenza-border shadow-soft">
+            <h2 class="font-display font-bold text-lg text-spenza-dark mb-4">Contact Messages (${state.contactMessages.length})</h2>
+            <div class="space-y-3 max-h-80 overflow-y-auto">
+              ${state.contactMessages.map((m) => `
+                <div class="p-3.5 rounded-xl bg-spenza-bg border border-spenza-border text-xs">
+                  <div class="flex justify-between font-semibold text-spenza-dark">
+                    <span>${escapeHtml(m.subject)}</span>
+                    <span class="text-spenza-muted">${escapeHtml(m.createdAt)}</span>
+                  </div>
+                  <p class="text-spenza-muted mt-0.5">From: ${escapeHtml(m.name)} (${escapeHtml(m.email)})</p>
+                  <p class="text-spenza-text mt-1.5">${escapeHtml(m.message)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- ADMIN TAB 8: SETTINGS --- */
+    function renderAdminSettingsTab() {
+      return `
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-spenza-border shadow-soft max-w-3xl">
+          <h2 class="font-display font-bold text-xl text-spenza-dark mb-1">SPENZA System &amp; Recruitment Settings</h2>
+          <p class="text-xs sm:text-sm text-spenza-muted mb-6">Configure recruitment target, official contact details, backend API mode, and payment/fee compliance settings.</p>
+
+          <form onsubmit="handleSettingsSave(event)" class="space-y-4 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-semibold text-spenza-dark mb-1">Recruitment Target</label>
+                <input name="recruitmentTarget" type="number" min="1" required value="${escapeHtml(state.settings.recruitmentTarget)}" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg" />
+              </div>
+              <div>
+                <label class="block font-semibold text-spenza-dark mb-1">Priority Fee Amount (KSh)</label>
+                <input name="priorityFeeAmount" type="number" min="0" required value="${escapeHtml(state.settings.priorityFeeAmount)}" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg" />
+              </div>
+              <div>
+                <label class="block font-semibold text-spenza-dark mb-1">Official Contact Email</label>
+                <input name="contactEmail" type="email" required value="${escapeHtml(state.settings.contactEmail)}" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg" />
+              </div>
+              <div>
+                <label class="block font-semibold text-spenza-dark mb-1">Official Telephone</label>
+                <input name="contactPhone" type="text" required value="${escapeHtml(state.settings.contactPhone)}" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-semibold text-spenza-dark mb-1">Backend API Base URL</label>
+                <input name="apiBaseUrl" type="text" required value="${escapeHtml(state.settings.apiBaseUrl || '/api')}" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-spenza-dark mb-1">Office Address</label>
+              <input name="officeAddress" type="text" required value="${escapeHtml(state.settings.officeAddress)}" class="w-full px-3.5 py-2.5 rounded-xl border border-spenza-border bg-spenza-bg" />
+            </div>
+
+            <div class="p-4 rounded-xl bg-spenza-bg border border-spenza-border space-y-3">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input name="apiModeEnabled" type="checkbox" ${state.settings.apiModeEnabled ? 'checked' : ''} class="mt-1 w-4 h-4 accent-spenza-emerald" />
+                <div>
+                  <span class="font-semibold text-spenza-dark">Enable Live Backend API Calls (/api)</span>
+                  <p class="text-xs text-spenza-muted mt-0.5">Sends requests to the Express/MySQL API base URL with automatic fallback to local state.</p>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input name="priorityFeeEnabled" type="checkbox" ${state.settings.priorityFeeEnabled ? 'checked' : ''} class="mt-1 w-4 h-4 accent-spenza-emerald" />
+                <div>
+                  <span class="font-semibold text-spenza-dark">Enable Priority Application Processing (KSh ${escapeHtml(state.settings.priorityFeeAmount)})</span>
+                  <p class="text-xs text-spenza-muted mt-0.5">Keep disabled until legal/regulatory approval in Kenya is verified. Never guarantees selection.</p>
+                </div>
+              </label>
+            </div>
+
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-spenza-dark text-white font-semibold text-sm hover:bg-spenza-emerald transition">
+              Save Settings
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleSettingsSave(event) {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      state.settings.recruitmentTarget = Number(data.get('recruitmentTarget')) || 3500;
+      state.settings.priorityFeeAmount = Number(data.get('priorityFeeAmount')) || 150;
+      state.settings.contactEmail = String(data.get('contactEmail') || '').trim();
+      state.settings.contactPhone = String(data.get('contactPhone') || '').trim();
+      state.settings.apiBaseUrl = String(data.get('apiBaseUrl') || '/api').trim();
+      state.settings.officeAddress = String(data.get('officeAddress') || '').trim();
+      state.settings.apiModeEnabled = Boolean(data.get('apiModeEnabled'));
+      state.settings.priorityFeeEnabled = Boolean(data.get('priorityFeeEnabled'));
+      saveState();
+      syncFooterInfo();
+      showToast('SPENZA recruitment settings updated.', 'success');
+    }
+
+    /* =========================================================================
+       MASTER RENDER DISPATCHER
+       ========================================================================= */
+
+    function render() {
+      syncFooterInfo();
+      updateActiveNav();
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      switch (state.currentRoute) {
+        case 'about':
+          root.innerHTML = renderAboutView();
+          break;
+        case 'jobs':
+          root.innerHTML = renderJobsView();
+          filterJobsList();
+          break;
+        case 'apply':
+          root.innerHTML = renderApplicationView();
+          break;
+        case 'contact':
+          root.innerHTML = renderContactView();
+          break;
+        case 'status':
+          root.innerHTML = renderStatusView();
+          break;
+        case 'backend':
+          root.innerHTML = renderBackendBlueprintView();
+          break;
+        case 'admin-login':
+          root.innerHTML = renderAdminLoginView();
+          break;
+        case 'admin-dashboard':
+          if (!state.adminAuthenticated) {
+            root.innerHTML = renderAdminLoginView();
+          } else {
+            root.innerHTML = renderAdminDashboardView();
+            renderAdminTabContent();
+          }
+          break;
+        case 'home':
+        default:
+          root.innerHTML = renderHomeView();
+          break;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
